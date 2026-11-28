@@ -19,6 +19,8 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 ## Outras pendências
 
+- **Regra:** todo produto que não é colar (canecas, moletons, mantas, chaveiros) precisa da tag `no-message-card`; sem ela, a página e o carrinho prometem o cartão de mensagem. As duas canecas já têm (28/11/2026). Conferir moletons e mantas.
+
 - Abas **Size & fit** e **Fabric & care** do **Butterfly Crewneck**: preenchidas em 28/11/2026 (Bella+Canvas 3945, S–2XL). Confirmar no catálogo da ShineOn; depois preencher os outros moletons da mesma forma.
 - **SEO no Google:** títulos e meta descrições da home e dos três produtos da estreia salvos em 28/11/2026. Próximos passos: (1) **Google Search Console** — verificado em 28/11/2026 (tag em `snippets/meta-tags.liquid`; não remover). Sitemap enviado e indexação da home e do blog solicitada. Olhar "Desempenho" em 1–2 semanas; (2) app **Google & YouTube** instalado e Merchant Center conectado em 28/11/2026 (sem anúncios pagos; Analytics pulado — a propriedade sugerida era de outro site). 17 produtos ativos publicados no canal; Package Protection em rascunho e fora de todos os canais. Conferir em 3–5 dias úteis os aprovados (aviso "No Google Ads account linked" pode ser ignorado); (3) fazer o mesmo SEO nos outros produtos. Endereço do Ribbon Necklace com números (`-shop-240024-2071`): só trocar avisando o Claude, porque a capa da home e o Gift Guide apontam para ele.
 - **"What our community says"** na home: montar quando houver 3–5 avaliações reais no Judge.me.
