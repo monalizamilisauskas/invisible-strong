@@ -27,7 +27,6 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 ## Conferências no painel (sem confirmação — 28/11/2026)
 
-- **Package Protection** não aparece no carrinho: conferir em Temas → Personalizar → Incorporações de apps, ou informar o nome do app de seguro.
 - **E-mail de boas-vindas do "Follow the diary"**: trocar o parágrafo "made to order in the USA..." (prompt do Sidekick já enviado).
 - **Checkout**: desmarcar a opção pré-selecionada "Email me with news and offers" (prompt já enviado).
 - **Relato 1**: conferir se a data ficou 26/11/2026.
