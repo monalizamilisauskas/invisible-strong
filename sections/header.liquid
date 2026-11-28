@@ -333,9 +333,24 @@
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    "url": {{ request.origin | append: routes.root_url | json }},
+    "sameAs": [
+      "https://www.instagram.com/invisiblestrong",
+      "https://www.facebook.com/profile.php?id=61596700935142"
+    ]
   }
 </script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "alternateName": ["Invisible Strong Jewelry", "Invisible Strong — jewelry & gifts for invisible illness"],
+      "url": {{ request.origin | append: routes.root_url | json }}
+    }
+  </script>
+{%- endif -%}
 
 <header-component
   id="header-component"
