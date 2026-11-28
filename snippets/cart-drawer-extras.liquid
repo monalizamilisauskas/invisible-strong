@@ -1,0 +1,161 @@
+{%- comment -%}
+  Extras for the cart drawer (Invisible Strong):
+  - position 'top': free US shipping progress bar ($95)
+  - position 'bottom': gift note (when the cart has jewelry with a message card)
+    and a small trust row
+  Re-rendered with the cart, so the bar updates when items change.
+
+  @param {string} position - 'top' or 'bottom'
+{%- endcomment -%}
+
+{%- liquid
+  assign free_threshold = 9500
+  assign remaining = free_threshold | minus: cart.total_price
+  assign progress = cart.total_price | times: 100 | divided_by: free_threshold
+  if progress > 100
+    assign progress = 100
+  endif
+
+  assign has_message_card = false
+  for item in cart.items
+    if item.product.tags contains 'no-message-card'
+      continue
+    endif
+    if item.product.title contains 'Package Protection'
+      continue
+    endif
+    assign has_message_card = true
+  endfor
+-%}
+
+{%- if position == 'top' -%}
+  <div class="is-cart-ship" role="status">
+    {%- if remaining > 0 -%}
+      <p class="is-cart-ship__text">
+        You're <strong>{{ remaining | money }}</strong> away from <strong>free US shipping</strong>
+      </p>
+    {%- else -%}
+      <p class="is-cart-ship__text is-cart-ship__text--done">
+        <span aria-hidden="true">💜</span> You've unlocked <strong>free US shipping</strong>
+      </p>
+    {%- endif -%}
+    <span class="is-cart-ship__bar" aria-hidden="true"><span style="width: {{ progress }}%;"></span></span>
+  </div>
+{%- else -%}
+  {%- if has_message_card -%}
+    <div class="is-cart-gift">
+      <span class="is-cart-gift__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1"/></svg>
+      </span>
+      <p>Your necklace arrives with a <strong>heartfelt message card</strong>, gift-ready.</p>
+    </div>
+  {%- endif -%}
+  <ul class="is-cart-trust" role="list">
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      Secure checkout
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      Free replacement if lost or damaged
+    </li>
+  </ul>
+{%- endif -%}
+
+{%- if position == 'top' -%}
+<style>
+  .is-cart-ship {
+    margin: 0 0 14px;
+    padding: 14px 16px 16px;
+    background: #fff;
+    border: 1px solid #ece3f3;
+    border-radius: 14px;
+  }
+  .is-cart-ship__text {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3a3a3a;
+  }
+  .is-cart-ship__text strong {
+    color: #5b3f8c;
+  }
+  .is-cart-ship__bar {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: #efe7f5;
+    overflow: hidden;
+  }
+  .is-cart-ship__bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8e6bbf, #c9a86a);
+    transition: width 0.4s ease;
+  }
+  .is-cart-gift {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0 14px;
+    padding: 12px 14px;
+    background: #f5f0f7;
+    border-radius: 12px;
+  }
+  .is-cart-gift p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #3a3a3a;
+  }
+  .is-cart-gift strong {
+    color: #5b3f8c;
+  }
+  .is-cart-gift__icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+  }
+  .is-cart-gift__icon svg,
+  .is-cart-trust svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #5b3f8c;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .is-cart-trust {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+  }
+  .is-cart-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #6f6670;
+  }
+  /* Main checkout button in the brand purple */
+  cart-drawer-component .cart__checkout-button {
+    background: #5b3f8c !important;
+    border-color: #5b3f8c !important;
+    color: #fff !important;
+    border-radius: 999px !important;
+  }
+  cart-drawer-component .cart__checkout-button:hover {
+    background: #4a2f75 !important;
+  }
+</style>
+{%- endif -%}
