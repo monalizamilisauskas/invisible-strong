@@ -30,6 +30,7 @@ A dona da loja envia o relato do dia **em português** (do jeito que sair, com o
 3. **Entrega um prompt completo para o Sidekick**, sem nenhum campo de exemplo, que cria o post no blog "Behind the Strength" com modelo de tema `diary`, visível. Entrega também o HTML do conteúdo à parte, como alternativa manual.
 4. Lembra de conferir na barra lateral: Blog = Behind the Strength, Modelo = diary, Visível.
 5. **E-mail para quem segue o diário:** entrega também um texto pronto para o **Shopify Email** (assunto, prévia, título, 2–3 frases do relato e botão "Read the entry" com o link do post), para enviar ao segmento de clientes com a tag `diary` (quem se inscreveu em "Follow the diary").
+   - O e-mail é feito no app **Messaging** (antigo Shopify Email), a partir do modelo salvo **"Diary entry"** (Messaging → Criar mensagem → Seus modelos). O Sidekick **não consegue criar** uma mensagem nova, só editar a que estiver aberta, e trava com pedidos grandes. Por isso, entregue: (a) os campos que a dona da loja preenche à mão (Para = Diary followers, Assunto, Texto de prévia); (b) prompts curtos e separados para o Sidekick (um para o texto, outro para a imagem e o link do botão "Read the entry"); (c) lembrete de clicar em "Enviar teste" antes de "Enviar".
 
 O Claude não tem acesso ao painel da Shopify: quem publica é o Sidekick, ou a dona da loja à mão, com o que o Claude prepara.
 
