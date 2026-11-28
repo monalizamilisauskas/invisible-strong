@@ -108,15 +108,17 @@
         {%- if piece_count > 0 -%}
           <a class="is-nd__card" href="{{ c.url }}" {{ block.shopify_attributes }}>
             {%- if hero -%}
+              <span class="is-nd__media">
               <img
                 class="is-nd__bg"
                 src="{{ hero | image_url: width: 900 }}"
                 data-fallback="{{ hero | image_url: width: 5760 }}"
                 alt="{{ hero_alt | escape }}"
                 width="900"
-                height="1215"
+                height="900"
                 onerror="isNdFallback(this)"
               >
+              </span>
             {%- endif -%}
             <div class="is-nd__panel">
               {%- if block.settings.tag != blank -%}
@@ -201,18 +203,30 @@
   }
   .is-nd__card {
     position: relative;
-    display: block;
-    aspect-ratio: 4 / 5.4;
+    display: flex;
+    flex-direction: column;
     border-radius: 22px;
     overflow: hidden;
     text-decoration: none;
     color: #3a3a3a;
     background: #fff;
     box-shadow: 0 14px 40px rgba(91, 63, 140, 0.16);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .is-nd__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(91, 63, 140, 0.2);
   }
   .is-nd__card:focus-visible {
     outline: 2px solid #8e6bbf;
     outline-offset: 4px;
+  }
+  .is-nd__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f7f2ec;
   }
   .is-nd__bg {
     position: absolute;
@@ -223,18 +237,20 @@
     transition: transform 0.7s ease;
   }
   .is-nd__card:hover .is-nd__bg {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
   .is-nd__panel {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
-    padding: 20px 20px 18px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 8px 24px rgba(91, 63, 140, 0.12);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 22px 20px;
+    border-top: 1px solid #f0e8f6;
+  }
+  .is-nd__panel .is-nd__row {
+    margin-top: auto;
+  }
+  .is-nd__panel .is-nd__tag {
+    align-self: flex-start;
   }
   .is-nd__tag {
     display: inline-block;
@@ -320,6 +336,7 @@
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
       gap: 14px;
       margin: 0 -16px;
       padding: 0 16px 8px;
@@ -337,7 +354,8 @@
     .is-nd__bg {
       transition: none;
     }
-    .is-nd__card:hover .is-nd__bg {
+    .is-nd__card:hover .is-nd__bg,
+    .is-nd__card:hover {
       transform: none;
     }
   }
