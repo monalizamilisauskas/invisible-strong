@@ -1,0 +1,135 @@
+{%- comment -%}
+  Styles Shopify system pages that are rendered without theme sections
+  (e.g. the "You've unsubscribed" page). They are detected as a <main>
+  with no .shopify-section child. A small script adds a brand eyebrow and
+  two gentle links back to the store, only on those pages.
+{%- endcomment -%}
+
+<style>
+  main#MainContent:not(:has(> .shopify-section)) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 62vh;
+    padding: 72px 20px 88px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(circle at 12% 25%, rgba(201, 168, 106, 0.18), transparent 45%),
+      radial-gradient(circle at 88% 15%, rgba(142, 107, 191, 0.22), transparent 50%),
+      linear-gradient(180deg, #efe7f5 0%, #f7f2ec 100%);
+  }
+
+  main#MainContent:not(:has(> .shopify-section)) > * {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 44px 40px 40px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #ece3f3;
+    border-radius: 22px;
+    box-shadow: 0 14px 40px rgba(91, 63, 140, 0.12);
+    text-align: center;
+    color: #3a3a3a;
+  }
+
+  main#MainContent:not(:has(> .shopify-section)) :is(h1, h2) {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif) !important;
+    font-weight: 400 !important;
+    font-size: clamp(30px, 4vw, 40px) !important;
+    line-height: 1.2 !important;
+    color: #5b3f8c !important;
+    margin: 0 0 18px !important;
+  }
+
+  main#MainContent:not(:has(> .shopify-section)) p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 10px;
+  }
+
+  main#MainContent:not(:has(> .shopify-section)) p:first-of-type {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-style: italic;
+    font-size: 20px;
+    color: #5b3f8c;
+  }
+
+  .is-sys__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8e6bbf;
+    margin: 0 0 10px !important;
+  }
+
+  .is-sys__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 22px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #efe7f5;
+  }
+
+  .is-sys__btn {
+    display: inline-block;
+    background: #5b3f8c;
+    color: #fff !important;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+
+  .is-sys__btn:hover {
+    background: #4a2f75;
+  }
+
+  .is-sys__link {
+    align-self: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #5b3f8c !important;
+    text-decoration: none !important;
+    border-bottom: 1.5px solid #c9a86a;
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 560px) {
+    main#MainContent:not(:has(> .shopify-section)) > * {
+      padding: 34px 22px 30px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var main = document.getElementById('MainContent');
+    if (!main || main.querySelector(':scope > .shopify-section')) return;
+    var box = main.firstElementChild;
+    if (!box || box.dataset.isSys) return;
+    box.dataset.isSys = 'true';
+
+    var text = (box.textContent || '').toLowerCase();
+    var heading = box.querySelector('h1, h2');
+
+    var eyebrow = document.createElement('div');
+    eyebrow.className = 'is-sys__eyebrow';
+    eyebrow.textContent = text.indexOf('unsubscrib') !== -1 ? 'Take care of yourself' : 'Invisible Strong';
+    if (heading) {
+      heading.parentNode.insertBefore(eyebrow, heading);
+    } else {
+      box.insertBefore(eyebrow, box.firstChild);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'is-sys__actions';
+    actions.innerHTML =
+      '<a class="is-sys__btn" href="{{ routes.root_url }}">Back to Invisible Strong</a>' +
+      '<a class="is-sys__link" href="/blogs/behind-the-strength">Read the diary →</a>';
+    box.appendChild(actions);
+  });
+</script>
