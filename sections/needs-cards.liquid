@@ -58,7 +58,7 @@
               continue
             endif
             assign key = '|' | append: p.handle | append: '|'
-            if hero == nil and block.settings.image == blank and c.image == blank
+            if hero == nil and block.settings.image == blank and block.settings.hero_match == blank and c.image == blank
               unless used contains key
                 assign hero = p.featured_image
                 assign hero_alt = p.title
@@ -79,9 +79,24 @@
             endif
           endfor
 
+          assign match_img = nil
+          if block.settings.image == blank and block.settings.hero_match != blank
+            for p in c.products limit: 50
+              if p.title contains block.settings.hero_match
+                assign img_index = block.settings.hero_image_number | minus: 1
+                assign match_img = p.images[img_index] | default: p.featured_image
+                assign match_alt = p.title
+                break
+              endif
+            endfor
+          endif
+
           if block.settings.image != blank
             assign hero = block.settings.image
             assign hero_alt = block.settings.title
+          elsif match_img != nil
+            assign hero = match_img
+            assign hero_alt = match_alt
           elsif c.image != blank
             assign hero = c.image
             assign hero_alt = c.title
@@ -376,6 +391,21 @@
           "id": "image",
           "label": "Big photo (optional)",
           "info": "By default, uses the collection image or a real product photo from the collection."
+        },
+        {
+          "type": "text",
+          "id": "hero_match",
+          "label": "Or use a photo of the product whose title contains",
+          "info": "e.g. \"Resting\". Used when no big photo is chosen."
+        },
+        {
+          "type": "range",
+          "id": "hero_image_number",
+          "label": "Which photo of that product",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "default": 1
         },
         {
           "type": "text",
