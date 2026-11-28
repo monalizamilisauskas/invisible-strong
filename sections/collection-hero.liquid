@@ -37,7 +37,61 @@
       <div class="is-shop-hero__intro">{{ hero_intro }}</div>
     {%- endif -%}
 
-    {%- if section.settings.collections.size > 0 -%}
+    {%- liquid
+      assign has_types = false
+      for t in section.settings.type_collections
+        if t.products_count > 0
+          assign has_types = true
+          break
+        endif
+      endfor
+    -%}
+
+    {%- if has_types -%}
+      {%- comment -%} Row 1: tabs by product type (All · Jewelry · Apparel · Home & Cozy) {%- endcomment -%}
+      <nav class="is-shop-hero__pills" aria-label="{{ section.settings.types_label | escape }}">
+        <a
+          class="is-shop-pill{% if is_all %} is-shop-pill--active{% endif %}"
+          href="{{ routes.all_products_collection_url }}"
+          {% if is_all %}aria-current="page"{% endif %}
+        >
+          {{- section.settings.all_label -}}
+        </a>
+        {%- for pill in section.settings.type_collections -%}
+          {%- if pill.products_count > 0 -%}
+            {%- assign active = false -%}
+            {%- if pill.handle == c.handle -%}{%- assign active = true -%}{%- endif -%}
+            <a
+              class="is-shop-pill{% if active %} is-shop-pill--active{% endif %}"
+              href="{{ pill.url }}"
+              {% if active %}aria-current="page"{% endif %}
+            >
+              {{- pill.title -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      {%- comment -%} Row 2: lighter links by moment / need {%- endcomment -%}
+      {%- if section.settings.collections.size > 0 -%}
+        <nav class="is-shop-hero__moments" aria-label="{{ section.settings.pills_label | escape }}">
+          {%- if section.settings.moments_intro != blank -%}
+            <span class="is-shop-hero__moments-intro">{{ section.settings.moments_intro }}</span>
+          {%- endif -%}
+          {%- for pill in section.settings.collections -%}
+            {%- if pill.products_count > 0 -%}
+              <a
+                class="is-shop-moment{% if pill.handle == c.handle %} is-shop-moment--active{% endif %}"
+                href="{{ pill.url }}"
+                {% if pill.handle == c.handle %}aria-current="page"{% endif %}
+              >
+                {{- pill.title -}}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    {%- elsif section.settings.collections.size > 0 -%}
       <nav class="is-shop-hero__pills" aria-label="{{ section.settings.pills_label | escape }}">
         <a
           class="is-shop-pill{% if is_all %} is-shop-pill--active{% endif %}"
@@ -63,6 +117,14 @@
     {%- endif -%}
   </div>
 </section>
+<script>
+  (function () {
+    var nav = document.currentScript.previousElementSibling.querySelector('.is-shop-hero__pills');
+    var active = nav && nav.querySelector('.is-shop-pill--active');
+    if (!active || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft = active.offsetLeft - nav.offsetLeft - 16;
+  })();
+</script>
 
 {% stylesheet %}
   .is-shop-hero {
@@ -138,6 +200,33 @@
   }
   .is-shop-pill--active:hover {
     background: #5b3f8c;
+  }
+  .is-shop-hero__moments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 18px;
+    margin-top: 18px;
+    font-size: 14px;
+  }
+  .is-shop-hero__moments-intro {
+    color: #6f6670;
+    font-style: italic;
+  }
+  .is-shop-moment {
+    color: #5b3f8c;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+  .is-shop-moment:hover,
+  .is-shop-moment:focus-visible,
+  .is-shop-moment--active {
+    border-bottom-color: #c9a86a;
+  }
+  .is-shop-moment--active {
+    font-weight: 700;
   }
   /* Extra line inside product cards (custom-liquid block in templates/collection.json) */
   .is-card-extra {
@@ -228,6 +317,25 @@
       "content": "Category pills"
     },
     {
+      "type": "collection_list",
+      "id": "type_collections",
+      "label": "Tabs by product type",
+      "info": "e.g. Jewelry, Apparel, Home & Cozy. Shown as the main tabs; only collections with products appear.",
+      "limit": 6
+    },
+    {
+      "type": "text",
+      "id": "types_label",
+      "label": "Type tabs accessibility label",
+      "default": "Shop by type"
+    },
+    {
+      "type": "text",
+      "id": "moments_intro",
+      "label": "Text before the second row",
+      "default": "Or shop by moment:"
+    },
+    {
       "type": "text",
       "id": "all_label",
       "label": "\"All\" pill label",
@@ -236,7 +344,7 @@
     {
       "type": "collection_list",
       "id": "collections",
-      "label": "Collections",
+      "label": "Collections by moment",
       "info": "Only collections with products are shown.",
       "limit": 8
     },
