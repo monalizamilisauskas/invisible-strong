@@ -155,7 +155,14 @@
           "gift-sets"
         ],
         "pills_label": "Shop by category",
-        "background_color": "#f7f2ec"
+        "background_color": "#f7f2ec",
+        "type_collections": [
+          "jewelry",
+          "apparel",
+          "home-cozy"
+        ],
+        "types_label": "Shop by type",
+        "moments_intro": "Or shop by moment:"
       }
     }
   },
