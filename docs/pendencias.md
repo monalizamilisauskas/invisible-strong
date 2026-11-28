@@ -19,7 +19,8 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 ## Outras pendências
 
-- Abas do produto **Size & fit** e **Fabric & care**: falta o tecido e as medidas dos moletons (catálogo da ShineOn).
+- Abas **Size & fit** e **Fabric & care** do **Butterfly Crewneck**: preenchidas em 28/11/2026 (Bella+Canvas 3945, S–2XL). Confirmar no catálogo da ShineOn; depois preencher os outros moletons da mesma forma.
+- **SEO no Google:** títulos e meta descrições da home e dos três produtos da estreia (prompt do Sidekick entregue em 28/11/2026). Endereço do Ribbon Necklace com números (`-shop-240024-2071`): só trocar avisando o Claude, porque a capa da home e o Gift Guide apontam para ele.
 - **"What our community says"** na home: montar quando houver 3–5 avaliações reais no Judge.me.
 - **"Made to order in the US"**: confirmar com a ShineOn onde cada produto é feito/enviado antes de voltar a usar a frase.
 - **Fotos reais** (dela ou de clientes) para substituir aos poucos as imagens criadas por IA na capa.
