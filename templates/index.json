@@ -228,7 +228,7 @@
             "collection": "for-spoon-days",
             "tag": "For you, on hard days",
             "title": "For spoon days",
-            "text": "Soft, cozy crewnecks for the days you need to rest.",
+            "text": "Soft crewnecks and cozy mugs for the days you need to rest.",
             "button_label": "Shop",
             "show_price": true
           }
@@ -239,9 +239,11 @@
             "collection": "",
             "tag": "Explore",
             "title": "Not sure yet?",
-            "text": "Browse every piece — jewelry, cozy crewnecks and little everyday reminders.",
+            "text": "Browse every piece — jewelry, cozy crewnecks, mugs and little everyday reminders.",
             "button_label": "Browse",
-            "show_price": false
+            "show_price": false,
+            "hero_match": "Resting",
+            "hero_image_number": 4
           }
         }
       },
