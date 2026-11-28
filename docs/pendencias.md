@@ -27,7 +27,7 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 ## Conferências no painel (sem confirmação — 28/11/2026)
 
-- **Shopify Email do relato 3**: criar a campanha para o segmento "Diary followers" (textos já entregues).
+- **E-mail do relato 3** (app **Messaging**): rascunho pronto. O segmento "Diary followers" está com 0 pessoas aptas a receber, por isso o "Enviar agora" está bloqueado. Enviar quando chegar a primeira seguidora. Salvar o e-mail como modelo "Diary entry" para os próximos relatos. Conferir se o cadastro da dona da loja aparece como inscrito em marketing por e-mail.
 - **Facebook**: se criar um nome de usuário para a Página (ex.: facebook.com/invisiblestrong), avisar o Claude para trocar o link no site.
 
 ## Comunidade de apoio (ideia para o futuro — combinado em 28/11/2026)
