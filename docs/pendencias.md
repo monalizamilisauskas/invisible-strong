@@ -30,6 +30,13 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 - **E-mail do relato 3** (app **Messaging**): rascunho pronto e testado; modelo "Diary entry" salvo. O segmento "Diary followers" está com 0 pessoas aptas a receber, então "Enviar agora" fica bloqueado. Enviar quando chegar a primeira seguidora. Conferir se o cadastro da dona da loja aparece como inscrito em marketing por e-mail.
 - **Facebook**: se criar um nome de usuário para a Página (ex.: facebook.com/invisiblestrong), avisar o Claude para trocar o link no site.
 
+## E-mails do diário (decidido em 28/11/2026)
+
+- **Boas-vindas:** automação no app Messaging, disparada quando a pessoa se inscreve em "Follow the diary" (tag `diary`). Já funciona.
+- **Relato novo:** campanha manual a partir do modelo "Diary entry". A automação da Shopify não tem gatilho de "post publicado".
+- **100% automático (RSS para e-mail):** só com app de fora (Klaviyo ou Mailchimp). Reavaliar se o diário passar de ~200 seguidoras ou se enviar a cada relato ficar pesado.
+- **Melhoria sugerida (a fazer):** botão "Start with the latest entry" no e-mail de boas-vindas, com link para /blogs/behind-the-strength.
+
 ## Comunidade de apoio (ideia para o futuro — combinado em 28/11/2026)
 
 Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
