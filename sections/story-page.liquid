@@ -37,6 +37,8 @@
       <p class="is-story__signature">{{ section.settings.signature }}</p>
     {%- endif -%}
 
+    {%- render 'brand-social', label: 'Follow my journey' -%}
+
     {%- if section.settings.button_label != blank or section.settings.link_label != blank -%}
       <div class="is-story__actions">
         {%- if section.settings.button_label != blank -%}

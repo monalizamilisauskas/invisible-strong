@@ -1,0 +1,78 @@
+{%- comment -%}
+  Invisible Strong social profiles (one place to change the links).
+  Used on the Our Story page and at the end of each diary entry.
+
+  @param {string} [label] - small line above the icons, e.g. "Follow my journey"
+{%- endcomment -%}
+
+{%- liquid
+  assign ig_url = 'https://www.instagram.com/invisiblestrong'
+  assign fb_url = 'https://www.facebook.com/invisiblestrong'
+-%}
+
+<div class="is-social">
+  {%- if label != blank -%}
+    <p class="is-social__label">{{ label }}</p>
+  {%- endif -%}
+  <ul class="is-social__list" role="list">
+    <li>
+      <a href="{{ ig_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">{%- render 'icon', icon: 'instagram' -%}</svg>
+        <span>@invisiblestrong</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ fb_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">{%- render 'icon', icon: 'facebook' -%}</svg>
+        <span>Facebook</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+{% stylesheet %}
+  .is-social {
+    text-align: center;
+    margin: 28px 0 0;
+  }
+  .is-social__label {
+    margin: 0 0 12px;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-style: italic;
+    font-size: 18px;
+    color: #5b3f8c;
+  }
+  .is-social__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+  .is-social__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1px solid #d9c9ec;
+    border-radius: 999px;
+    background: #fff;
+    color: #5b3f8c;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .is-social__list a:hover {
+    background: #f5f0f7;
+    border-color: #c9a86a;
+  }
+  .is-social__list svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+{% endstylesheet %}

@@ -24,7 +24,7 @@
             "align_baseline": false,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 6,
+            "gap": 16,
             "width": "fill",
             "custom_width": 100,
             "width_mobile": "fill",
@@ -77,10 +77,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "social_is": {
+              "type": "social-links",
+              "settings": {
+                "icon_color": "#c9a86a",
+                "facebook_url": "https://www.facebook.com/invisiblestrong",
+                "instagram_url": "https://www.instagram.com/invisiblestrong"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "text_LWt8Pz"
+            "text_LWt8Pz",
+            "social_is"
           ]
         },
         "menu_explore": {
