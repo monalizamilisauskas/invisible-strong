@@ -24,3 +24,18 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 - **"Made to order in the US"**: confirmar com a ShineOn onde cada produto é feito/enviado antes de voltar a usar a frase.
 - **Fotos reais** (dela ou de clientes) para substituir aos poucos as imagens criadas por IA na capa.
 - **Acesso direto à Shopify (app privado)**: opcional, para o Claude publicar relatos e conteúdo sem passar pelo Sidekick.
+
+## Comunidade de apoio (ideia para o futuro — combinado em 28/11/2026)
+
+Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
+
+**Já existe:** comentários com aprovação em cada relato; "Follow the diary" (e-mail a cada relato novo, clientes com a tag `diary`).
+
+**Próximos passos possíveis (em ordem):**
+1. **"Share your story"** — página onde leitoras enviam o próprio relato; com autorização, publicar como "Community voices".
+2. **Comentários mais acolhedores** — mensagens aprovadas em cartões + aviso "This is a space for support, not medical advice" e link discreto para ajuda em crise (988 nos EUA).
+3. **Reações de apoio** (💜 I feel this · 🦋 Sending strength · 🤍 Me too) — precisa de conta gratuita no Lyket.
+4. **Número de seguidores** — não há contagem automática na Shopify; mostrar um número atualizado à mão só quando passar de ~50.
+5. **Grupo fora do site** — recomendação: grupo privado no Facebook (grátis, onde o público já está), com página "Our community" no site (regras, aviso, link de crise). Alternativas grátis: Geneva, Discord. Pagas, para quando crescer: Circle (~US$ 89/mês), Mighty Networks (~US$ 79/mês).
+
+**Atenção:** não foi encontrado app da Shopify confiável que transforme o blog em comunidade. Considerar a energia da dona da loja para moderar antes de abrir um grupo.
