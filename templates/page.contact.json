@@ -12,7 +12,7 @@
       "type": "soft-page",
       "settings": {
         "eyebrow": "We're here for you",
-        "heading": "",
+        "heading": "Contact",
         "intro": "<p>Questions about an order, a gift or just want to say hello? Send us a message and we'll get back to you.</p>",
         "show_content": true,
         "content_style": "reading",
