@@ -27,6 +27,9 @@
             {{ product.price | money }}
           {%- endif -%}
         </span>
+        {%- unless product.tags contains 'no-message-card' -%}
+          <span class="is-diary-shopcard__note">Message card included</span>
+        {%- endunless -%}
         <span class="is-diary-shopcard__btn">
           {{- button_label | default: 'See Piece' }} <span aria-hidden="true">→</span>
         </span>
