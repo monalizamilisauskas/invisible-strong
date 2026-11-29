@@ -41,7 +41,8 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 1. **Abas da página do produto** — metacampos `custom.size_fit` ("Size & fit") e `custom.fabric_care` ("Fabric & care"), texto de várias linhas, em inglês, só com dados que a ShineOn confirma (não inventar medidas, composição, "hypoallergenic" etc.). Seguir o modelo dos produtos que já existem.
 2. **Preço pela margem** — lucro = preço − custo da peça − frete ShineOn (US$ 6.31 + 4.95 por item adicional) − taxa (2,9% + US$ 0.30). Não confiar no "Profit" da ShineOn (não desconta frete nem taxa). O preço que vale é o da Shopify. Registrar custo e lucro em `docs/pendencias.md`.
 3. **Tipo de produto** (Jewelry, Apparel ou Home & Cozy) e a tag `no-message-card` em tudo que não é colar.
-4. Título, descrição, Tagline e SEO em inglês.
+4. **Google:** metacampo `mm-google-shopping.custom_product` = verdadeiro (produto personalizado, sem GTIN). Nunca inventar código de barras; o aviso "GTIN é recomendado" na Shopify pode ser ignorado.
+5. Título, descrição, Tagline e SEO em inglês.
 
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
