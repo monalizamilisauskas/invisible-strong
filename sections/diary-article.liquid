@@ -247,6 +247,78 @@
         </div>
       </section>
     {%- endif -%}
+
+    {%- comment -%}
+      Bridge to the shop, after the question box and the comments:
+      "Featured piece" card and "Support the cause" banner.
+      The featured piece can be overridden per entry with the article
+      metafield custom.diary_product (product reference).
+    {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'featured_piece' -%}
+          {%- liquid
+            assign fp = article.metafields.custom.diary_product.value
+            if fp == blank
+              assign fp = block.settings.product
+            endif
+          -%}
+          {%- if fp != blank -%}
+            <aside class="is-diary-piece" aria-label="{{ block.settings.eyebrow | escape }}" {{ block.shopify_attributes }}>
+              <a class="is-diary-piece__media" href="{{ fp.url }}" tabindex="-1" aria-hidden="true">
+                {%- if fp.featured_image -%}
+                  {{
+                    fp.featured_image
+                    | image_url: width: 640
+                    | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 260px, 100vw', alt: fp.featured_image.alt | default: fp.title
+                  }}
+                {%- endif -%}
+              </a>
+              <div class="is-diary-piece__body">
+                {%- if block.settings.eyebrow != blank -%}
+                  <p class="is-diary-piece__eyebrow">{{ block.settings.eyebrow }}</p>
+                {%- endif -%}
+                <h2 class="is-diary-piece__title">
+                  <a href="{{ fp.url }}">{{ fp.title }}</a>
+                </h2>
+                <p class="is-diary-piece__price">
+                  {%- if fp.price_varies -%}
+                    From {{ fp.price_min | money }}
+                  {%- else -%}
+                    {{ fp.price | money }}
+                  {%- endif -%}
+                </p>
+                {%- if block.settings.text != blank -%}
+                  <p class="is-diary-piece__text">{{ block.settings.text }}</p>
+                {%- endif -%}
+                <a class="is-diary-piece__btn" href="{{ fp.url }}">
+                  {{- block.settings.button_label | default: 'See This Piece' }} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </aside>
+          {%- elsif request.design_mode -%}
+            <aside class="is-diary-piece is-diary-piece--empty" {{ block.shopify_attributes }}>
+              <p class="is-diary-piece__text">Featured piece: choose a product in the block settings.</p>
+            </aside>
+          {%- endif -%}
+
+        {%- when 'support_cause' -%}
+          <aside class="is-diary-cause" {{ block.shopify_attributes }}>
+            {% render 'diary-butterflies' %}
+            {%- if block.settings.heading != blank -%}
+              <h2 class="is-diary-cause__title">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="is-diary-cause__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a class="is-diary-cause__btn" href="{{ block.settings.link | default: '/collections/all' }}">
+                {{- block.settings.button_label }} <span aria-hidden="true">→</span>
+              </a>
+            {%- endif -%}
+          </aside>
+      {%- endcase -%}
+    {%- endfor -%}
   </div>
 </article>
 
@@ -800,6 +872,142 @@
       align-self: center;
     }
   }
+
+  /* Featured piece card (after comments) */
+  .is-diary-piece {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    margin: 64px 0 0;
+    padding: 22px;
+    background: #ffffff;
+    border-radius: 18px;
+    border-top: 3px solid #c9a86a;
+    box-shadow: 0 8px 28px rgba(91, 63, 140, 0.08);
+  }
+  .is-diary-piece__media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #efe7f5;
+  }
+  .is-diary-piece__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .is-diary-piece__media:hover img {
+    transform: scale(1.03);
+  }
+  .is-diary-piece__body {
+    min-width: 0;
+  }
+  .is-diary-piece__eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a6a2e;
+    margin: 0 0 10px;
+  }
+  .is-diary-piece__title {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 26px);
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+  .is-diary-piece__title a {
+    color: #5b3f8c;
+    text-decoration: none;
+  }
+  .is-diary-piece__title a:hover {
+    text-decoration: underline;
+  }
+  .is-diary-piece__price {
+    font-size: 17px;
+    font-weight: 600;
+    color: #3a3a3a;
+    margin: 0 0 12px;
+  }
+  .is-diary-piece__text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #6f6670;
+    margin: 0;
+  }
+  .is-diary-piece__btn,
+  .is-diary-cause__btn {
+    display: inline-block;
+    margin-top: 18px;
+    background: #8e6bbf;
+    color: #fff;
+    border-radius: 999px;
+    padding: 13px 26px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .is-diary-piece__btn:hover,
+  .is-diary-piece__btn:focus-visible,
+  .is-diary-cause__btn:hover,
+  .is-diary-cause__btn:focus-visible {
+    background: #5b3f8c;
+  }
+  .is-diary-piece--empty {
+    display: block;
+    text-align: center;
+  }
+
+  /* Support the cause banner */
+  .is-diary-cause {
+    position: relative;
+    overflow: hidden;
+    margin: 28px 0 0;
+    padding: 40px 36px;
+    text-align: center;
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 12% 20%, rgba(201, 168, 106, 0.18), transparent 45%),
+      radial-gradient(circle at 88% 85%, rgba(142, 107, 191, 0.22), transparent 50%),
+      #f5f0f7;
+    border: 1px solid #ece3f3;
+  }
+  .is-diary-cause__title {
+    position: relative;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.3;
+    color: #5b3f8c;
+    margin: 0 0 12px;
+  }
+  .is-diary-cause__text {
+    position: relative;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .is-diary-cause__btn {
+    position: relative;
+  }
+
+  @media (max-width: 560px) {
+    .is-diary-piece {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+    .is-diary-cause {
+      padding: 32px 22px;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -1023,6 +1231,71 @@
           "id": "button_label",
           "label": "Button label",
           "default": "View piece"
+        }
+      ]
+    },
+    {
+      "type": "featured_piece",
+      "name": "Featured piece (after comments)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown after the comments on every entry. An entry can show a different piece through its metafield \"Diary product\" (custom.diary_product)."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Subtitle",
+          "default": "A reminder of your strength"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Short line connecting the piece to the story",
+          "default": "Made for the days that ask more of you than anyone sees."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "See This Piece"
+        }
+      ]
+    },
+    {
+      "type": "support_cause",
+      "name": "Support the cause",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Support the Invisible Strong Mission"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every order helps spread awareness for invisible chronic pain and supports a brand built from real lived experience."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Explore the Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link",
+          "default": "/collections/all"
         }
       ]
     }

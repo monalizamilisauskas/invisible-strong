@@ -21,10 +21,30 @@
             "button_label": "Find Your Piece",
             "link": "shopify://collections/gifts-that-say-i-believe-you"
           }
+        },
+        "featured_piece": {
+          "type": "featured_piece",
+          "settings": {
+            "product": "invisible-strong-ribbon-necklace-shop-240024-2071",
+            "eyebrow": "A reminder of your strength",
+            "text": "Made for the days that ask more of you than anyone sees.",
+            "button_label": "See This Piece"
+          }
+        },
+        "support_cause": {
+          "type": "support_cause",
+          "settings": {
+            "heading": "Support the Invisible Strong Mission",
+            "text": "Every order helps spread awareness for invisible chronic pain and supports a brand built from real lived experience.",
+            "button_label": "Explore the Collection",
+            "link": "/collections/all"
+          }
         }
       },
       "block_order": [
-        "cta"
+        "cta",
+        "featured_piece",
+        "support_cause"
       ],
       "settings": {
         "back_label": "All entries",
