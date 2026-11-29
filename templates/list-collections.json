@@ -28,7 +28,8 @@
           "gift-sets",
           "best-sellers"
         ],
-        "background_color": "#f7f2ec"
+        "background_color": "#f7f2ec",
+        "redirect_to_all": true
       }
     }
   },
