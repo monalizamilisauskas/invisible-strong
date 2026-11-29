@@ -144,17 +144,17 @@
           {%- endcomment -%}
           {%- liquid
             assign fp_list = article.metafields.custom.diary_products.value
-            assign fp_count = 0
-            if fp_list != blank
-              assign fp_count = fp_list.count
-            endif
           -%}
           {%- capture fp_cards -%}
-            {%- if fp_count > 0 -%}
-              {%- for fp in fp_list limit: 3 -%}
-                {% render 'diary-piece-card', product: fp, button_label: block.settings.button_label %}
-              {%- endfor -%}
-            {%- else -%}
+            {%- for fp in fp_list limit: 3 -%}
+              {% render 'diary-piece-card', product: fp, button_label: block.settings.button_label %}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- assign fp_cards = fp_cards | strip -%}
+          {%- assign fp_source = 'entry' -%}
+          {%- if fp_cards == blank -%}
+            {%- assign fp_source = 'default' -%}
+            {%- capture fp_cards -%}
               {%- if block.settings.product_1 != blank -%}
                 {% render 'diary-piece-card', product: block.settings.product_1, button_label: block.settings.button_label %}
               {%- endif -%}
@@ -164,10 +164,11 @@
               {%- if block.settings.product_3 != blank -%}
                 {% render 'diary-piece-card', product: block.settings.product_3, button_label: block.settings.button_label %}
               {%- endif -%}
-            {%- endif -%}
-          {%- endcapture -%}
+            {%- endcapture -%}
+            {%- assign fp_cards = fp_cards | strip -%}
+          {%- endif -%}
           {%- if fp_cards != blank -%}
-            <section class="is-diary-pieces" aria-labelledby="DiaryPieces-{{ block.id }}" {{ block.shopify_attributes }}>
+            <section class="is-diary-pieces" data-pieces-source="{{ fp_source }}" aria-labelledby="DiaryPieces-{{ block.id }}" {{ block.shopify_attributes }}>
               <h2 id="DiaryPieces-{{ block.id }}" class="is-diary-pieces__title">{{ block.settings.heading }}</h2>
               {%- if block.settings.text != blank -%}
                 <p class="is-diary-pieces__text">{{ block.settings.text }}</p>
