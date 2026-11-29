@@ -1,0 +1,343 @@
+{%- comment -%}
+  Branded /collections page (Invisible Strong).
+  - Two groups: "Shop by type" and "Shop by moment" (chosen collections).
+    If both lists are empty, every collection is shown in one group.
+  - Collections without products, and Shopify's internal "frontpage" collection,
+    are never shown.
+  - Photo: the collection image, or the first real product photo.
+{%- endcomment -%}
+
+{%- liquid
+  assign has_lists = false
+  if section.settings.type_collections.size > 0 or section.settings.moment_collections.size > 0
+    assign has_lists = true
+  endif
+-%}
+
+<section class="is-cl" style="--cl-bg: {{ section.settings.background_color }};">
+  {% render 'diary-butterflies', variant: 'flutter' %}
+  <div class="is-cl__inner">
+    <header class="is-cl__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="is-cl__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="is-cl__title">{{ section.settings.heading }}</h1>
+      {% render 'diary-butterflies', variant: 'flourish' %}
+      {%- if section.settings.intro != blank -%}
+        <p class="is-cl__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- for g in (1..2) -%}
+      {%- liquid
+        if has_lists
+          if g == 1
+            assign list = section.settings.type_collections
+            assign label = section.settings.types_heading
+          else
+            assign list = section.settings.moment_collections
+            assign label = section.settings.moments_heading
+          endif
+        else
+          if g == 2
+            break
+          endif
+          assign list = collections
+          assign label = ''
+        endif
+
+        assign shown = 0
+        for c in list
+          if c.handle != 'frontpage' and c.products_count > 0
+            assign shown = shown | plus: 1
+          endif
+        endfor
+      -%}
+
+      {%- if shown > 0 -%}
+        <div class="is-cl__group">
+          {%- if label != blank -%}
+            <h2 class="is-cl__group-title">{{ label }}</h2>
+          {%- endif -%}
+          <div class="is-cl__grid">
+            {%- for c in list -%}
+              {%- if c.handle == 'frontpage' or c.products_count == 0 -%}
+                {%- continue -%}
+              {%- endif -%}
+              {%- liquid
+                assign photo = c.image
+                assign photo_alt = c.title
+                if photo == blank
+                  for p in c.products limit: 10
+                    if p.featured_image != blank
+                      assign photo = p.featured_image
+                      assign photo_alt = p.title
+                      break
+                    endif
+                  endfor
+                endif
+              -%}
+              <a class="is-cl__card" href="{{ c.url }}">
+                <span class="is-cl__media">
+                  {%- if photo != blank -%}
+                    {{ photo | image_url: width: 800 | image_tag: loading: 'lazy', alt: photo_alt, class: 'is-cl__img', sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw' }}
+                  {%- endif -%}
+                </span>
+                <span class="is-cl__body">
+                  <span class="is-cl__name">{{ c.title }}</span>
+                  <span class="is-cl__meta">
+                    {{- c.products_count }}
+                    {% if c.products_count == 1 %}piece{% else %}pieces{% endif -%}
+                  </span>
+                  <span class="is-cl__link">Shop &rarr;</span>
+                </span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .is-cl {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 64px 20px 88px;
+    color: #3a3a3a;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(201, 168, 106, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(142, 107, 191, 0.2), transparent 48%),
+      linear-gradient(180deg, #efe7f5 0%, var(--cl-bg, #f7f2ec) 360px);
+  }
+  .is-cl * {
+    box-sizing: border-box;
+  }
+  .is-cl__inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .is-cl__head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  .is-cl__eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8e6bbf;
+    margin: 0 0 10px;
+  }
+  .is-cl__title {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4.6vw, 52px);
+    line-height: 1.15;
+    color: #5b3f8c;
+    margin: 0 0 16px;
+  }
+  .is-cl__intro {
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 18px 0 0;
+  }
+  .is-cl__group + .is-cl__group {
+    margin-top: 56px;
+  }
+  .is-cl__group-title {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.6vw, 30px);
+    color: #5b3f8c;
+    text-align: center;
+    margin: 0 0 22px;
+  }
+  .is-cl__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+  }
+  .is-cl__grid > .is-cl__card {
+    flex: 0 1 calc((100% - 44px) / 3);
+    min-width: 0;
+  }
+  .is-cl__card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 12px 34px rgba(91, 63, 140, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .is-cl__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(91, 63, 140, 0.18);
+  }
+  .is-cl__card:focus-visible {
+    outline: 2px solid #8e6bbf;
+    outline-offset: 4px;
+  }
+  .is-cl__media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f7f2ec;
+  }
+  .is-cl__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .is-cl__card:hover .is-cl__img {
+    transform: scale(1.04);
+  }
+  .is-cl__body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 18px 20px 20px;
+    border-top: 1px solid #f0e8f6;
+  }
+  .is-cl__name {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-size: 22px;
+    line-height: 1.25;
+    color: #5b3f8c;
+  }
+  .is-cl__meta {
+    grid-column: 1;
+    font-size: 13px;
+    color: #6f6670;
+  }
+  .is-cl__link {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b3f8c;
+    border-bottom: 1.5px solid #c9a86a;
+    padding-bottom: 1px;
+  }
+  @media (max-width: 900px) {
+    .is-cl__grid {
+      gap: 14px;
+    }
+    .is-cl__grid > .is-cl__card {
+      flex-basis: calc((100% - 14px) / 2);
+    }
+  }
+  @media (max-width: 600px) {
+    .is-cl {
+      padding: 44px 16px 64px;
+    }
+    .is-cl__body {
+      grid-template-columns: 1fr;
+      padding: 12px 12px 14px;
+    }
+    .is-cl__name {
+      font-size: 17px;
+    }
+    .is-cl__link {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-cl__card,
+    .is-cl__img {
+      transition: none;
+    }
+    .is-cl__card:hover,
+    .is-cl__card:hover .is-cl__img {
+      transform: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collections page",
+  "tag": "div",
+  "class": "is-cl-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Invisible Strong"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our collections"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Find a piece by what it is, or by what it means."
+    },
+    {
+      "type": "header",
+      "content": "Groups"
+    },
+    {
+      "type": "paragraph",
+      "content": "Empty collections and the internal \"Home page\" collection are never shown. If both lists are empty, all collections are shown."
+    },
+    {
+      "type": "text",
+      "id": "types_heading",
+      "label": "First group heading",
+      "default": "Shop by type"
+    },
+    {
+      "type": "collection_list",
+      "id": "type_collections",
+      "label": "First group collections",
+      "limit": 9
+    },
+    {
+      "type": "text",
+      "id": "moments_heading",
+      "label": "Second group heading",
+      "default": "Shop by moment"
+    },
+    {
+      "type": "collection_list",
+      "id": "moment_collections",
+      "label": "Second group collections",
+      "limit": 9
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f7f2ec"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections page"
+    }
+  ]
+}
+{% endschema %}
