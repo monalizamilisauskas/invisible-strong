@@ -42,6 +42,12 @@
     {{- product.title -}}
   {%- endif -%}
 </h3>
+{%- if product != blank -%}
+  <p class="product-grid-view-zoom-out--price">
+    {%- if product.price_varies -%}From {% endif -%}
+    {{- product.price_min | money -}}
+  </p>
+{%- endif -%}
 
 {% render 'product-card-gallery-zoom-details-styles' %}
 {% render 'product-badges-styles' %}
