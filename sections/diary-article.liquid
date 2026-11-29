@@ -303,8 +303,29 @@
 
 
     {%- liquid
-      assign newer = blog.next_article
-      assign older = blog.previous_article
+      # Decide newer/older by publish date (Shopify's next/previous follow
+      # the admin order, which can differ from the dates shown).
+      assign newer = nil
+      assign older = nil
+      assign this_ts = article.published_at | date: '%s' | plus: 0
+      assign cand_a = blog.next_article
+      assign cand_b = blog.previous_article
+      if cand_a.title != blank
+        assign ts = cand_a.published_at | date: '%s' | plus: 0
+        if ts > this_ts
+          assign newer = cand_a
+        else
+          assign older = cand_a
+        endif
+      endif
+      if cand_b.title != blank
+        assign ts = cand_b.published_at | date: '%s' | plus: 0
+        if ts > this_ts
+          assign newer = cand_b
+        else
+          assign older = cand_b
+        endif
+      endif
     -%}
     {%- if newer.title != blank or older.title != blank -%}
       <nav class="is-diary-more" aria-label="{{ section.settings.more_label | escape }}">
