@@ -1,0 +1,36 @@
+{%- doc -%}
+  One product card for the "Featured pieces" mini shop in diary entries.
+
+  @param {product} product - The product to show
+  @param {string} [button_label] - Button text (default "See Piece")
+{%- enddoc -%}
+
+{%- if product != blank -%}
+  {%- assign piece_alt = product.featured_image.alt | default: product.title -%}
+  <li class="is-diary-pieces__item">
+    <a class="is-diary-card" href="{{ product.url }}">
+      <span class="is-diary-card__media">
+        {%- if product.featured_image -%}
+          {{
+            product.featured_image
+            | image_url: width: 600
+            | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 200px, 70vw', alt: piece_alt
+          }}
+        {%- endif -%}
+      </span>
+      <span class="is-diary-card__body">
+        <span class="is-diary-card__title">{{ product.title }}</span>
+        <span class="is-diary-card__price">
+          {%- if product.price_varies -%}
+            From {{ product.price_min | money }}
+          {%- else -%}
+            {{ product.price | money }}
+          {%- endif -%}
+        </span>
+        <span class="is-diary-card__btn">
+          {{- button_label | default: 'See Piece' }} <span aria-hidden="true">→</span>
+        </span>
+      </span>
+    </a>
+  </li>
+{%- endif -%}

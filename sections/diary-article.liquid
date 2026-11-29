@@ -136,6 +136,67 @@
               </a>
             </aside>
           {%- endif -%}
+        {%- when 'featured_piece' -%}
+          {%- comment -%}
+            Mini shop of up to 3 pieces. An entry can choose its own pieces
+            with the article metafield custom.diary_products (list of
+            products); otherwise the 3 default products of this block are used.
+          {%- endcomment -%}
+          {%- liquid
+            assign fp_list = article.metafields.custom.diary_products.value
+            assign fp_count = 0
+            if fp_list != blank
+              assign fp_count = fp_list.count
+            endif
+          -%}
+          {%- capture fp_cards -%}
+            {%- if fp_count > 0 -%}
+              {%- for fp in fp_list limit: 3 -%}
+                {% render 'diary-piece-card', product: fp, button_label: block.settings.button_label %}
+              {%- endfor -%}
+            {%- else -%}
+              {%- if block.settings.product_1 != blank -%}
+                {% render 'diary-piece-card', product: block.settings.product_1, button_label: block.settings.button_label %}
+              {%- endif -%}
+              {%- if block.settings.product_2 != blank -%}
+                {% render 'diary-piece-card', product: block.settings.product_2, button_label: block.settings.button_label %}
+              {%- endif -%}
+              {%- if block.settings.product_3 != blank -%}
+                {% render 'diary-piece-card', product: block.settings.product_3, button_label: block.settings.button_label %}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if fp_cards != blank -%}
+            <section class="is-diary-pieces" aria-labelledby="DiaryPieces-{{ block.id }}" {{ block.shopify_attributes }}>
+              <h2 id="DiaryPieces-{{ block.id }}" class="is-diary-pieces__title">{{ block.settings.heading }}</h2>
+              {%- if block.settings.text != blank -%}
+                <p class="is-diary-pieces__text">{{ block.settings.text }}</p>
+              {%- endif -%}
+              <ul class="is-diary-pieces__list" role="list">
+                {{ fp_cards }}
+              </ul>
+            </section>
+          {%- elsif request.design_mode -%}
+            <section class="is-diary-pieces" {{ block.shopify_attributes }}>
+              <p class="is-diary-pieces__text">Featured pieces: choose up to 3 products in the block settings.</p>
+            </section>
+          {%- endif -%}
+
+        {%- when 'support_cause' -%}
+          <aside class="is-diary-cause" {{ block.shopify_attributes }}>
+            {% render 'diary-butterflies' %}
+            {%- if block.settings.heading != blank -%}
+              <h2 class="is-diary-cause__title">{{ block.settings.heading }}</h2>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="is-diary-cause__text">{{ block.settings.text }}</p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a class="is-diary-cause__btn" href="{{ block.settings.link | default: '/collections/all' }}">
+                {{- block.settings.button_label }} <span aria-hidden="true">→</span>
+              </a>
+            {%- endif -%}
+          </aside>
       {%- endcase -%}
     {%- endfor -%}
 
@@ -249,78 +310,6 @@
       </section>
     {%- endif -%}
 
-    {%- comment -%}
-      Bridge to the shop, after the question box and the comments:
-      "Featured piece" card and "Support the cause" banner.
-      The featured piece can be overridden per entry with the article
-      metafield custom.diary_product (product reference).
-    {%- endcomment -%}
-    {%- for block in section.blocks -%}
-      {%- case block.type -%}
-        {%- when 'featured_piece' -%}
-          {%- liquid
-            assign fp = article.metafields.custom.diary_product.value
-            if fp == blank
-              assign fp = block.settings.product
-            endif
-          -%}
-          {%- if fp != blank -%}
-            <aside class="is-diary-piece" aria-label="{{ block.settings.eyebrow | escape }}" {{ block.shopify_attributes }}>
-              <a class="is-diary-piece__media" href="{{ fp.url }}" tabindex="-1" aria-hidden="true">
-                {%- if fp.featured_image -%}
-                  {%- assign fp_alt = fp.featured_image.alt | default: fp.title -%}
-                  {{
-                    fp.featured_image
-                    | image_url: width: 640
-                    | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 260px, 100vw', alt: fp_alt
-                  }}
-                {%- endif -%}
-              </a>
-              <div class="is-diary-piece__body">
-                {%- if block.settings.eyebrow != blank -%}
-                  <p class="is-diary-piece__eyebrow">{{ block.settings.eyebrow }}</p>
-                {%- endif -%}
-                <h2 class="is-diary-piece__title">
-                  <a href="{{ fp.url }}">{{ fp.title }}</a>
-                </h2>
-                <p class="is-diary-piece__price">
-                  {%- if fp.price_varies -%}
-                    From {{ fp.price_min | money }}
-                  {%- else -%}
-                    {{ fp.price | money }}
-                  {%- endif -%}
-                </p>
-                {%- if block.settings.text != blank -%}
-                  <p class="is-diary-piece__text">{{ block.settings.text }}</p>
-                {%- endif -%}
-                <a class="is-diary-piece__btn" href="{{ fp.url }}">
-                  {{- block.settings.button_label | default: 'See This Piece' }} <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </aside>
-          {%- elsif request.design_mode -%}
-            <aside class="is-diary-piece is-diary-piece--empty" {{ block.shopify_attributes }}>
-              <p class="is-diary-piece__text">Featured piece: choose a product in the block settings.</p>
-            </aside>
-          {%- endif -%}
-
-        {%- when 'support_cause' -%}
-          <aside class="is-diary-cause" {{ block.shopify_attributes }}>
-            {% render 'diary-butterflies' %}
-            {%- if block.settings.heading != blank -%}
-              <h2 class="is-diary-cause__title">{{ block.settings.heading }}</h2>
-            {%- endif -%}
-            {%- if block.settings.text != blank -%}
-              <p class="is-diary-cause__text">{{ block.settings.text }}</p>
-            {%- endif -%}
-            {%- if block.settings.button_label != blank -%}
-              <a class="is-diary-cause__btn" href="{{ block.settings.link | default: '/collections/all' }}">
-                {{- block.settings.button_label }} <span aria-hidden="true">→</span>
-              </a>
-            {%- endif -%}
-          </aside>
-      {%- endcase -%}
-    {%- endfor -%}
   </div>
 </article>
 
@@ -894,73 +883,102 @@
     }
   }
 
-  /* Featured piece card (after comments) */
-  .is-diary-piece {
+  /* Featured pieces: mini shop of up to 3 products */
+  .is-diary-pieces {
+    margin: 56px 0 0;
+    text-align: center;
+  }
+  .is-diary-pieces__title {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.3;
+    color: #5b3f8c;
+    margin: 0 0 8px;
+  }
+  .is-diary-pieces__text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #6f6670;
+    margin: 0 auto 24px;
+    max-width: 460px;
+  }
+  .is-diary-pieces__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    margin: 64px 0 0;
-    padding: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .is-diary-pieces__item {
+    display: flex;
+    min-width: 0;
+  }
+  .is-diary-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     background: #ffffff;
     border-radius: 18px;
     border-top: 3px solid #c9a86a;
-    box-shadow: 0 8px 28px rgba(91, 63, 140, 0.08);
+    box-shadow: 0 6px 22px rgba(91, 63, 140, 0.08);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.25s, transform 0.25s;
   }
-  .is-diary-piece__media {
+  .is-diary-card:hover,
+  .is-diary-card:focus-visible {
+    box-shadow: 0 10px 30px rgba(91, 63, 140, 0.16);
+    transform: translateY(-2px);
+  }
+  .is-diary-card__media {
     display: block;
     aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    overflow: hidden;
     background: #efe7f5;
   }
-  .is-diary-piece__media img {
+  .is-diary-card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
   }
-  .is-diary-piece__media:hover img {
-    transform: scale(1.03);
+  .is-diary-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    padding: 14px 12px 16px;
   }
-  .is-diary-piece__body {
-    min-width: 0;
-  }
-  .is-diary-piece__eyebrow {
-    font-size: 13px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #8a6a2e;
-    margin: 0 0 10px;
-  }
-  .is-diary-piece__title {
+  .is-diary-card__title {
     font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
-    font-weight: 400;
-    font-size: clamp(22px, 2.6vw, 26px);
-    line-height: 1.3;
-    margin: 0 0 6px;
-  }
-  .is-diary-piece__title a {
-    color: #5b3f8c;
-    text-decoration: none;
-  }
-  .is-diary-piece__title a:hover {
-    text-decoration: underline;
-  }
-  .is-diary-piece__price {
     font-size: 17px;
+    line-height: 1.3;
+    color: #5b3f8c;
+  }
+  .is-diary-card__price {
+    font-size: 15px;
     font-weight: 600;
     color: #3a3a3a;
-    margin: 0 0 12px;
   }
-  .is-diary-piece__text {
-    font-size: 16px;
-    line-height: 1.65;
-    color: #6f6670;
-    margin: 0;
+  .is-diary-card__btn {
+    margin-top: auto;
+    display: inline-block;
+    background: #8e6bbf;
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background 0.2s;
   }
-  .is-diary-piece__btn,
+  .is-diary-card:hover .is-diary-card__btn {
+    background: #5b3f8c;
+  }
   .is-diary-cause__btn {
     display: inline-block;
     margin-top: 18px;
@@ -973,22 +991,16 @@
     text-decoration: none;
     transition: background 0.2s;
   }
-  .is-diary-piece__btn:hover,
-  .is-diary-piece__btn:focus-visible,
   .is-diary-cause__btn:hover,
   .is-diary-cause__btn:focus-visible {
     background: #5b3f8c;
-  }
-  .is-diary-piece--empty {
-    display: block;
-    text-align: center;
   }
 
   /* Support the cause banner */
   .is-diary-cause {
     position: relative;
     overflow: hidden;
-    margin: 28px 0 0;
+    margin: 24px 0 0;
     padding: 40px 36px;
     text-align: center;
     border-radius: 18px;
@@ -1019,11 +1031,24 @@
   }
 
   @media (max-width: 560px) {
-    .is-diary-piece {
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding: 18px;
-      text-align: center;
+    /* Mobile: light horizontal carousel, one card plus the edge of the next */
+    .is-diary-pieces__list {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 18px;
+      margin: 0 -18px;
+      padding: 4px 18px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .is-diary-pieces__list::-webkit-scrollbar {
+      display: none;
+    }
+    .is-diary-pieces__item {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
     }
     .is-diary-cause {
       padding: 32px 22px;
@@ -1257,35 +1282,45 @@
     },
     {
       "type": "featured_piece",
-      "name": "Featured piece (after comments)",
+      "name": "Featured pieces",
       "limit": 1,
       "settings": [
         {
           "type": "paragraph",
-          "content": "Shown after the comments on every entry. An entry can show a different piece through its metafield \"Diary product\" (custom.diary_product)."
-        },
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Product"
+          "content": "Up to 3 pieces. An entry can show its own pieces with the metafield custom.diary_products."
         },
         {
           "type": "text",
-          "id": "eyebrow",
-          "label": "Subtitle",
-          "default": "A reminder of your strength"
+          "id": "heading",
+          "label": "Heading",
+          "default": "Wear a reminder of your strength"
         },
         {
-          "type": "textarea",
+          "type": "text",
           "id": "text",
-          "label": "Short line connecting the piece to the story",
-          "default": "Made for the days that ask more of you than anyone sees."
+          "label": "Subtitle",
+          "default": "Made for the days no one sees."
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
         },
         {
           "type": "text",
           "id": "button_label",
           "label": "Button label",
-          "default": "See This Piece"
+          "default": "See Piece"
         }
       ]
     },
