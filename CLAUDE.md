@@ -34,6 +34,17 @@ A dona da loja envia o relato do dia **em português** (do jeito que sair, com o
 
 O Claude não tem acesso ao painel da Shopify: quem publica é o Sidekick, ou a dona da loja à mão, com o que o Claude prepara.
 
+## Produto novo (checklist — combinado em 29/11/2026)
+
+Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Claude pede a descrição e o custo do modelo na ShineOn (aba Description, variações com "Base cost" e aba Shipping) e entrega, num único prompt para o Sidekick:
+
+1. **Abas da página do produto** — metacampos `custom.size_fit` ("Size & fit") e `custom.fabric_care` ("Fabric & care"), texto de várias linhas, em inglês, só com dados que a ShineOn confirma (não inventar medidas, composição, "hypoallergenic" etc.). Seguir o modelo dos produtos que já existem.
+2. **Preço pela margem** — lucro = preço − custo da peça − frete ShineOn (US$ 6.31 + 4.95 por item adicional) − taxa (2,9% + US$ 0.30). Não confiar no "Profit" da ShineOn (não desconta frete nem taxa). O preço que vale é o da Shopify. Registrar custo e lucro em `docs/pendencias.md`.
+3. **Tipo de produto** (Jewelry, Apparel ou Home & Cozy) e a tag `no-message-card` em tudo que não é colar.
+4. Título, descrição, Tagline e SEO em inglês.
+
+Depois que o Sidekick salvar, o Claude confere a página no site.
+
 ## Pendências
 
 Ideias e tarefas combinadas para depois ficam em `docs/pendencias.md`. Consulte esse arquivo quando a dona da loja perguntar o que ficou pendente, e atualize-o quando algo for feito ou combinado.
