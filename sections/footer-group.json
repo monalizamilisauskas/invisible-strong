@@ -86,10 +86,42 @@
                 "instagram_url": "https://www.instagram.com/invisiblestrong"
               },
               "blocks": {}
+            },
+            "email_signup_is": {
+              "type": "email-signup",
+              "settings": {
+                "width": "fill",
+                "custom_width": 100,
+                "heading": "Get new diary entries & shop news",
+                "heading_preset": "h4",
+                "heading_text_color": "#ffffff",
+                "border_style": "all",
+                "input_style": "custom",
+                "border_width": 1,
+                "border_radius": 100,
+                "input_background_color": "#ffffff",
+                "input_text_color": "#3a3a3a",
+                "input_border_color": "#c9a86a",
+                "input_type_preset": "paragraph",
+                "style_class": "button-custom",
+                "custom_button_background": "#c9a86a",
+                "custom_button_text": "#3d2564",
+                "custom_button_border": "#c9a86a",
+                "display_type": "text",
+                "label": "Subscribe",
+                "integrated_button": false,
+                "button_type_preset": "paragraph",
+                "padding-block-start": 4,
+                "padding-block-end": 4,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "text_LWt8Pz",
+            "email_signup_is",
             "social_is"
           ]
         },
