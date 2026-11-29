@@ -34,7 +34,9 @@
     <h1 class="is-shop-hero__title">{{ hero_title }}</h1>
     {% render 'diary-butterflies', variant: 'flourish' %}
     {%- if hero_intro != blank -%}
-      <div class="is-shop-hero__intro">{{ hero_intro }}</div>
+      {%- unless is_all and section.settings.show_intro_on_all == false -%}
+        <div class="is-shop-hero__intro">{{ hero_intro }}</div>
+      {%- endunless -%}
     {%- endif -%}
 
     {%- liquid
@@ -133,7 +135,7 @@
     display: block;
     width: 100%;
     box-sizing: border-box;
-    padding: 64px 20px 48px;
+    padding: 40px 20px 30px;
     text-align: center;
     color: #3a3a3a;
     background:
@@ -156,16 +158,16 @@
   .is-shop-hero__title {
     font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
     font-weight: 400;
-    font-size: clamp(32px, 4.6vw, 52px);
+    font-size: clamp(30px, 3.6vw, 42px);
     line-height: 1.15;
     color: #5b3f8c;
-    margin: 0 0 16px;
+    margin: 0 0 10px;
   }
   .is-shop-hero__intro {
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
     max-width: 600px;
-    margin: 18px auto 0;
+    margin: 12px auto 0;
   }
   .is-shop-hero__intro p {
     margin: 0;
@@ -175,7 +177,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 28px;
+    margin-top: 20px;
   }
   .is-shop-pill {
     display: inline-block;
@@ -207,7 +209,7 @@
     justify-content: center;
     align-items: baseline;
     gap: 6px 18px;
-    margin-top: 18px;
+    margin-top: 14px;
     font-size: 14px;
   }
   .is-shop-hero__moments-intro {
@@ -253,7 +255,7 @@
   }
   @media (max-width: 640px) {
     .is-shop-hero {
-      padding: 44px 16px 32px;
+      padding: 30px 16px 22px;
     }
     .is-shop-hero__intro {
       font-size: 16px;
@@ -311,6 +313,13 @@
       "label": "Default intro",
       "info": "Used when the collection has no description (and on All products).",
       "default": "<p>Gifts created by a woman living with fibromyalgia — for every warrior fighting a battle no one can see, and for the people who love them.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro_on_all",
+      "label": "Show the intro on \"All products\"",
+      "info": "Off keeps the Shop page short, so products show up sooner.",
+      "default": false
     },
     {
       "type": "header",
