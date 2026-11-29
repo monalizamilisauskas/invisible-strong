@@ -303,8 +303,8 @@
 
 
     {%- liquid
-      assign newer = blog.previous_article
-      assign older = blog.next_article
+      assign newer = blog.next_article
+      assign older = blog.previous_article
     -%}
     {%- if newer.title != blank or older.title != blank -%}
       <nav class="is-diary-more" aria-label="{{ section.settings.more_label | escape }}">
