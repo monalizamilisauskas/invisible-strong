@@ -20,6 +20,7 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 ## Outras pendências
 
 - **Shop / filtros (29/11/2026):** /collections manda para todos os produtos; filtros do Search & Discovery: Type (tipo de produto: Jewelry, Apparel, Home & Cozy), Price, Availability. Produto novo precisa do tipo de produto preenchido com um desses três valores. A Shop (/collections/all) é a coleção "All pieces" (automática, preço > 0, ordem manual): produto novo entra no fim; arrastar para a posição desejada. Package Protection só fica de fora enquanto for rascunho.
+- **Canal Shop (app):** em 29/11/2026 a dona da loja decidiu publicar todos os produtos ativos no Shop (antes só o kit e a caneca Invisible Illness). Acompanhar a nota da loja no app (prazo de entrega 5–10 dias úteis); campanhas Shop Cash são opcionais. Pode desligar a qualquer momento.
 - **Regra:** todo produto que não é colar (canecas, moletons, mantas, chaveiros) precisa da tag `no-message-card`; sem ela, a página e o carrinho prometem o cartão de mensagem. As duas canecas já têm (28/11/2026). Conferir moletons e mantas.
 
 - Abas **Size & fit** e **Fabric & care** do **Butterfly Crewneck**: preenchidas em 28/11/2026 (Bella+Canvas 3945, S–2XL). Confirmar no catálogo da ShineOn; depois preencher os outros moletons da mesma forma.
