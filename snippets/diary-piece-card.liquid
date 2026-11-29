@@ -8,8 +8,8 @@
 {%- if product != blank -%}
   {%- assign piece_alt = product.featured_image.alt | default: product.title -%}
   <li class="is-diary-pieces__item">
-    <a class="is-diary-card" href="{{ product.url }}">
-      <span class="is-diary-card__media">
+    <a class="is-diary-shopcard" href="{{ product.url }}">
+      <span class="is-diary-shopcard__media">
         {%- if product.featured_image -%}
           {{
             product.featured_image
@@ -18,16 +18,16 @@
           }}
         {%- endif -%}
       </span>
-      <span class="is-diary-card__body">
-        <span class="is-diary-card__title">{{ product.title }}</span>
-        <span class="is-diary-card__price">
+      <span class="is-diary-shopcard__body">
+        <span class="is-diary-shopcard__title">{{ product.title }}</span>
+        <span class="is-diary-shopcard__price">
           {%- if product.price_varies -%}
             From {{ product.price_min | money }}
           {%- else -%}
             {{ product.price | money }}
           {%- endif -%}
         </span>
-        <span class="is-diary-card__btn">
+        <span class="is-diary-shopcard__btn">
           {{- button_label | default: 'See Piece' }} <span aria-hidden="true">→</span>
         </span>
       </span>
