@@ -14,6 +14,12 @@
   endif
 -%}
 
+{%- if section.settings.redirect_to_all and request.design_mode == false -%}
+  <script>
+    window.location.replace({{ routes.all_products_collection_url | json }});
+  </script>
+{%- endif -%}
+
 <section class="is-cl" style="--cl-bg: {{ section.settings.background_color }};">
   {% render 'diary-butterflies', variant: 'flutter' %}
   <div class="is-cl__inner">
@@ -277,6 +283,13 @@
   "tag": "div",
   "class": "is-cl-section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "redirect_to_all",
+      "label": "Send visitors to \"All products\" instead",
+      "info": "When on, /collections opens the page with every product, prices and filters.",
+      "default": true
+    },
     {
       "type": "text",
       "id": "eyebrow",
