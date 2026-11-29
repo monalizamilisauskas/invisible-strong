@@ -162,9 +162,14 @@
             assign fp_list = article.metafields.custom.diary_products.value
           -%}
           {%- capture fp_cards -%}
-            {%- for fp in fp_list limit: 3 -%}
-              {% render 'diary-piece-card', product: fp, button_label: block.settings.button_label %}
-            {%- endfor -%}
+            {%- if fp_list.url != blank -%}
+              {%- comment -%} Single product reference {%- endcomment -%}
+              {% render 'diary-piece-card', product: fp_list, button_label: block.settings.button_label %}
+            {%- else -%}
+              {%- for fp in fp_list limit: 3 -%}
+                {% render 'diary-piece-card', product: fp, button_label: block.settings.button_label %}
+              {%- endfor -%}
+            {%- endif -%}
           {%- endcapture -%}
           {%- assign fp_cards = fp_cards | strip -%}
           {%- assign fp_source = 'entry' -%}
