@@ -43,6 +43,7 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 3. **Tipo de produto** (Jewelry, Apparel ou Home & Cozy), **categoria padrão da Shopify** (ex.: Joias > Colares; Roupas > Blusas e regatas > Moletons; Canecas; Cobertores; Sacolas de compras; Chaveiros) e a tag `no-message-card` em tudo que não é colar.
 4. **Google:** metacampo `mm-google-shopping.custom_product` = verdadeiro (produto personalizado, sem GTIN). Nunca inventar código de barras; o aviso "GTIN é recomendado" na Shopify pode ser ignorado.
 5. Título, descrição, Tagline e SEO em inglês.
+6. **Canais de vendas:** Loja virtual, Facebook & Instagram, Google & YouTube e Shop (o Package Protection fica fora de todos).
 
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
