@@ -32,7 +32,7 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 - Custos ShineOn (base): colares ~US$ 15–16 (14K padrão), 20 (18K padrão), 27.50–28.50 (luxo 14K), 32.50 (luxo 18K); moletom Bella+Canvas 3945 US$ 25.50; manta 15.99 / 42.50; chaveiro 11.50 / 16.50; ecobag 15.37 (16×16) / 17.04 (18×18). Frete EUA: US$ 6.31 + 4.95 por item adicional.
 - Lucro bruto (após peça, frete e taxa): colar 14K padrão ~US$ 36.60; 14K luxo ~43.50; 18K padrão ~41.30; 18K luxo ~48.20; moletom ~21.25; manta 30×40 ~21; manta 60×80 ~43; chaveiro ~6; ecobag ~7–8.
 - **Anúncios:** colares são o carro-chefe (CPA alvo ~US$ 20); moletom, manta, chaveiro, ecobag e canecas entram em remarketing, kits e orgânico. Pesquisa de mercado: concorrentes Shopify com o mesmo colar cobram 59.95 / 79.95 — preço alinhado. Não usar preço riscado falso.
-- **A calcular:** margem das 3 canecas (falta o custo da ShineOn).
+- **Canecas (custo ShineOn):** Color Accent 11 oz US$ 10.30 / 15 oz US$ 11.30; Black Ceramic 11 oz US$ 9.50. Lucro a US$ 21.95 / 24.95: Color Accent ~US$ 4.40 (11 oz) e ~6.32 (15 oz); Black ~5.20 (11 oz). A US$ 24.95 / 27.95: ~7.32 / ~9.23. Recomendação do Claude: subir para 24.95 / 27.95 (aguardando decisão da dona da loja).
 
 ## Redes sociais (28–29/11/2026)
 
