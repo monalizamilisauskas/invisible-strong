@@ -21,7 +21,7 @@
 -%}
 
 {%- if p != blank -%}
-  <section class="is-gs" style="--gs-bg: {{ section.settings.background_color }};">
+  <section class="is-gs{% unless section.settings.glow %} is-gs--plain{% endunless %}" style="--gs-bg: {{ section.settings.background_color }};">
     {% render 'diary-butterflies', variant: 'flutter' %}
     <div class="is-gs__inner">
       <a class="is-gs__media" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
@@ -104,6 +104,14 @@
       radial-gradient(circle at 85% 15%, rgba(142, 107, 191, 0.18), transparent 45%),
       radial-gradient(circle at 10% 90%, rgba(201, 168, 106, 0.16), transparent 42%),
       var(--gs-bg, #f5f0f7);
+  }
+  .is-gs--plain {
+    background: var(--gs-bg, #ffffff);
+    border-top: 1px solid #efe7f5;
+    border-bottom: 1px solid #efe7f5;
+  }
+  .is-gs--plain .is-butterflies {
+    display: none;
   }
   .is-gs * {
     box-sizing: border-box;
@@ -363,7 +371,13 @@
       "type": "color",
       "id": "background_color",
       "label": "Background",
-      "default": "#f5f0f7"
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "glow",
+      "label": "Soft lilac and gold glow",
+      "default": false
     }
   ],
   "presets": [

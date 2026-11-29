@@ -132,7 +132,8 @@
         "collection_handle": "gift-sets",
         "link_label": "See all gift sets",
         "note": "Ships in two packages — the necklace in its gift box, the mug separately.",
-        "background_color": "#fbf8fc"
+        "background_color": "#ffffff",
+        "glow": false
       }
     }
   },
