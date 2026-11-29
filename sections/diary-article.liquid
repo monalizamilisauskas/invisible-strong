@@ -96,6 +96,52 @@
       </p>
     {%- endif -%}
 
+    <div class="is-diary-share">
+      <p class="is-diary-share__label">{{ section.settings.share_label }}</p>
+      <ul class="is-diary-share__list" role="list">
+        <li>
+          <a
+            class="is-diary-share__btn"
+            href="https://wa.me/?text={{ share_title_encoded }}%20{{ share_url_encoded }}"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a
+            class="is-diary-share__btn"
+            href="https://www.facebook.com/sharer/sharer.php?u={{ share_url_encoded }}"
+            target="_blank"
+            rel="noopener"
+          >
+            Facebook
+          </a>
+        </li>
+        <li>
+          <a
+            class="is-diary-share__btn"
+            href="https://pinterest.com/pin/create/button/?url={{ share_url_encoded }}&description={{ share_title_encoded }}{% if article.image %}&media={{ article.image | image_url: width: 1200 | prepend: 'https:' | url_encode }}{% endif %}"
+            target="_blank"
+            rel="noopener"
+          >
+            Pinterest
+          </a>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="is-diary-share__btn"
+            data-diary-copy="{{ share_url | escape }}"
+            data-copied-label="{{ section.settings.copied_label | escape }}"
+          >
+            {{ section.settings.copy_label }}
+          </button>
+        </li>
+      </ul>
+    </div>
+
     {%- if question != blank -%}
       <aside class="is-diary-question" aria-label="{{ section.settings.question_eyebrow | escape }}">
         {% render 'diary-butterflies' %}
@@ -206,7 +252,6 @@
 
         {%- when 'support_cause' -%}
           <aside class="is-diary-cause" {{ block.shopify_attributes }}>
-            {% render 'diary-butterflies' %}
             {%- if block.settings.heading != blank -%}
               <h2 class="is-diary-cause__title">{{ block.settings.heading }}</h2>
             {%- endif -%}
@@ -255,52 +300,31 @@
       </aside>
     {%- endif -%}
 
-    <div class="is-diary-share">
-      <p class="is-diary-share__label">{{ section.settings.share_label }}</p>
-      <ul class="is-diary-share__list" role="list">
-        <li>
-          <a
-            class="is-diary-share__btn"
-            href="https://wa.me/?text={{ share_title_encoded }}%20{{ share_url_encoded }}"
-            target="_blank"
-            rel="noopener"
-          >
-            WhatsApp
-          </a>
-        </li>
-        <li>
-          <a
-            class="is-diary-share__btn"
-            href="https://www.facebook.com/sharer/sharer.php?u={{ share_url_encoded }}"
-            target="_blank"
-            rel="noopener"
-          >
-            Facebook
-          </a>
-        </li>
-        <li>
-          <a
-            class="is-diary-share__btn"
-            href="https://pinterest.com/pin/create/button/?url={{ share_url_encoded }}&description={{ share_title_encoded }}{% if article.image %}&media={{ article.image | image_url: width: 1200 | prepend: 'https:' | url_encode }}{% endif %}"
-            target="_blank"
-            rel="noopener"
-          >
-            Pinterest
-          </a>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="is-diary-share__btn"
-            data-diary-copy="{{ share_url | escape }}"
-            data-copied-label="{{ section.settings.copied_label | escape }}"
-          >
-            {{ section.settings.copy_label }}
-          </button>
-        </li>
-      </ul>
-    </div>
 
+
+    {%- liquid
+      assign newer = blog.previous_article
+      assign older = blog.next_article
+    -%}
+    {%- if newer.title != blank or older.title != blank -%}
+      <nav class="is-diary-more" aria-label="{{ section.settings.more_label | escape }}">
+        <p class="is-diary-more__label">{{ section.settings.more_label }}</p>
+        <div class="is-diary-more__list">
+          {%- if older.title != blank -%}
+            <a class="is-diary-more__link" href="{{ older.url }}">
+              <span class="is-diary-more__dir"><span aria-hidden="true">←</span> Previous entry</span>
+              <span class="is-diary-more__title">{{ older.title }}</span>
+            </a>
+          {%- endif -%}
+          {%- if newer.title != blank -%}
+            <a class="is-diary-more__link is-diary-more__link--next" href="{{ newer.url }}">
+              <span class="is-diary-more__dir">Next entry <span aria-hidden="true">→</span></span>
+              <span class="is-diary-more__title">{{ newer.title }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </nav>
+    {%- endif -%}
 
     {%- if blog.comments_enabled? -%}
       <section id="diary-comments" class="is-diary-comments">
@@ -691,6 +715,10 @@
     margin: 14px 0 0;
   }
   @media (max-width: 560px) {
+    .is-diary-share__btn {
+      font-size: 13px;
+      padding: 6px 11px;
+    }
     .is-diary-follow {
       padding: 32px 20px 28px;
     }
@@ -699,15 +727,19 @@
     }
   }
   .is-diary-share {
-    margin: 48px 0 0;
-    text-align: center;
+    margin: 18px 0 0;
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
   }
   .is-diary-share__label {
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #6f6670;
-    margin: 0 0 14px;
+    margin: 0;
   }
   .is-diary-share__list {
     list-style: none;
@@ -715,18 +747,18 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+    justify-content: flex-start;
+    gap: 8px;
   }
   .is-diary-share__btn {
     display: inline-block;
     font: inherit;
-    font-size: 15px;
+    font-size: 14px;
     color: #5b3f8c;
-    background: transparent;
-    border: 1px solid #c9b6e0;
+    background: #fff;
+    border: 1px solid #d9c9ec;
     border-radius: 999px;
-    padding: 9px 18px;
+    padding: 7px 14px;
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s, border-color 0.2s;
@@ -1002,6 +1034,10 @@
     font-weight: 600;
     color: #3a3a3a;
   }
+  .is-diary-shopcard__note {
+    font-size: 13px;
+    color: #8a6a2e;
+  }
   .is-diary-shopcard__btn {
     margin-top: auto;
     display: inline-block;
@@ -1020,48 +1056,46 @@
   }
   .is-diary-cause__btn {
     display: inline-block;
-    margin-top: 18px;
-    background: #8e6bbf;
-    color: #fff;
-    border-radius: 999px;
-    padding: 13px 26px;
-    font-size: 19px;
+    margin-top: 10px;
+    color: #5b3f8c;
+    font-size: 16px;
     font-weight: 700;
     text-decoration: none;
-    transition: background 0.2s;
+    border-bottom: 1.5px solid #c9a86a;
+    border-radius: 0;
+    background: none;
+    padding: 0 0 2px;
   }
   .is-diary-cause__btn:hover,
   .is-diary-cause__btn:focus-visible {
-    background: #5b3f8c;
+    color: #3d2564;
   }
 
-  /* Support the cause banner */
+  /* Support the cause: slim line under the mini shop, no box */
   .is-diary-cause {
     position: relative;
-    overflow: hidden;
-    margin: 24px 0 0;
-    padding: 40px 36px;
+    margin: 22px 0 0;
+    padding: 0 8px;
     text-align: center;
-    border-radius: 18px;
-    background:
-      radial-gradient(circle at 12% 20%, rgba(201, 168, 106, 0.18), transparent 45%),
-      radial-gradient(circle at 88% 85%, rgba(142, 107, 191, 0.22), transparent 50%),
-      #f5f0f7;
-    border: 1px solid #ece3f3;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
   }
   .is-diary-cause__title {
     position: relative;
     font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
     font-weight: 400;
-    font-size: clamp(24px, 3vw, 30px);
-    line-height: 1.3;
+    font-size: 20px;
+    line-height: 1.35;
     color: #5b3f8c;
-    margin: 0 0 12px;
+    margin: 0 0 6px;
   }
   .is-diary-cause__text {
     position: relative;
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #6f6670;
     max-width: 480px;
     margin: 0 auto;
   }
@@ -1089,10 +1123,53 @@
       flex: 0 0 72%;
       scroll-snap-align: start;
     }
-    .is-diary-cause {
-      padding: 32px 22px;
-    }
+
   }
+  /* Keep reading */
+  .is-diary-more {
+    margin: 56px 0 0;
+  }
+  .is-diary-more__label {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6d4fa0;
+    text-align: center;
+    margin: 0 0 14px;
+  }
+  .is-diary-more__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .is-diary-more__link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    background: #fff;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(91, 63, 140, 0.06);
+    transition: box-shadow 0.2s;
+  }
+  .is-diary-more__link:hover {
+    box-shadow: 0 8px 24px rgba(91, 63, 140, 0.14);
+  }
+  .is-diary-more__link--next {
+    text-align: right;
+  }
+  .is-diary-more__dir {
+    font-size: 13px;
+    color: #6f6670;
+  }
+  .is-diary-more__title {
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-size: 18px;
+    line-height: 1.35;
+    color: #5b3f8c;
+  }
+
 {% endstylesheet %}
 
 {% schema %}
@@ -1240,6 +1317,12 @@
       "id": "follow_note",
       "label": "Small note",
       "default": "No spam — just new entries. Unsubscribe anytime."
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Keep reading label",
+      "default": "Keep reading"
     },
     {
       "type": "header",
