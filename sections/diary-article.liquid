@@ -80,6 +80,22 @@
       </div>
     {%- endif -%}
 
+    {%- comment -%}
+      Personal P.S. from the article metafield custom.diary_ps (multi-line
+      text), shown right after the signature. "P.S." is added automatically
+      unless the text already starts with it.
+    {%- endcomment -%}
+    {%- assign diary_ps = article.metafields.custom.diary_ps.value | strip -%}
+    {%- if diary_ps != blank -%}
+      {%- assign ps_start = diary_ps | slice: 0, 4 | upcase -%}
+      <p class="is-diary-ps">
+        {%- unless ps_start == 'P.S.' -%}
+          <span class="is-diary-ps__label">P.S.</span>{{ ' ' -}}
+        {%- endunless -%}
+        {{- diary_ps | escape | newline_to_br -}}
+      </p>
+    {%- endif -%}
+
     {%- if question != blank -%}
       <aside class="is-diary-question" aria-label="{{ section.settings.question_eyebrow | escape }}">
         {% render 'diary-butterflies' %}
@@ -418,6 +434,20 @@
     font-size: 22px;
     color: #5b3f8c;
     margin: 0 0 4px;
+  }
+  .is-diary-ps {
+    margin: 24px 0 0;
+    font-family: var(--font-heading--family, 'Playfair Display', Georgia, serif);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #5b3f8c;
+  }
+  .is-diary-ps__label {
+    font-style: normal;
+    font-weight: 600;
+    color: #8a6a2e;
+    letter-spacing: 0.04em;
   }
   .is-diary-author__bio {
     font-size: 16px;
