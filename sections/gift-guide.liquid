@@ -75,6 +75,65 @@
       {%- endfor -%}
     </div>
 
+    {%- liquid
+      assign sets = section.settings.sets_collection
+      assign sets_count = 0
+      if sets != blank
+        assign sets_count = sets.products_count
+      endif
+    -%}
+    {%- if sets_count > 0 -%}
+      <div class="is-gg__sets">
+        <header class="is-gg__head is-gg__head--sets">
+          {%- if section.settings.sets_eyebrow != blank -%}
+            <p class="is-gg__eyebrow">{{ section.settings.sets_eyebrow }}</p>
+          {%- endif -%}
+          <h2 class="is-gg__title">{{ section.settings.sets_heading }}</h2>
+          {%- if section.settings.sets_text != blank -%}
+            <p class="is-gg__sets-text">{{ section.settings.sets_text }}</p>
+          {%- endif -%}
+        </header>
+        <div class="is-gg__grid">
+          {%- for p in sets.products limit: 6 -%}
+            <a class="is-gg__card" href="{{ p.url }}">
+              <span class="is-gg__media">
+                {%- if p.featured_image -%}
+                  <img
+                    src="{{ p.featured_image | image_url: width: 700 }}"
+                    data-fallback="{{ p.featured_image | image_url: width: 5760 }}"
+                    alt="{{ p.title | escape }}"
+                    width="700"
+                    height="700"
+                    loading="lazy"
+                    onerror="isGgFallback(this)"
+                  >
+                {%- endif -%}
+                <span class="is-gg__tag">{{ section.settings.sets_tag }}</span>
+              </span>
+              <span class="is-gg__body">
+                <span class="is-gg__name">{{ p.title }}</span>
+                {%- assign set_tagline = p.metafields.custom.tagline.value -%}
+                {%- if set_tagline != blank -%}
+                  <span class="is-gg__text">{{ set_tagline }}</span>
+                {%- endif -%}
+                <span class="is-gg__product">
+                  <span class="is-gg__price">
+                    {%- if p.price_varies %}From {% endif -%}{{ p.price_min | money -}}
+                  </span>
+                  {%- if p.compare_at_price_min > p.price_min -%}
+                    {%- assign saved = p.compare_at_price_min | minus: p.price_min | times: 100 | divided_by: p.compare_at_price_min -%}
+                    <s class="is-gg__was">{{ p.compare_at_price_min | money }}</s>
+                    <span class="is-gg__save">Save {{ saved }}%</span>
+                  {%- endif -%}
+                </span>
+                <span class="is-gg__btn">{{ section.settings.sets_button }} <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
     {%- if section.settings.footer_link_label != blank -%}
       <p class="is-gg__footer">
         <a href="{{ section.settings.footer_link | default: routes.all_products_collection_url }}">
@@ -229,6 +288,36 @@
   .is-gg__card:hover .is-gg__btn {
     background: #4a2f75;
   }
+  .is-gg__sets {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid #e8dcc8;
+  }
+  .is-gg__sets-text {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .is-gg__was {
+    margin-left: 8px;
+    color: #8a8290;
+    font-weight: 400;
+  }
+  .is-gg__save {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a6a2e;
+    background: #f6efe2;
+    border: 1px solid #e6d5b3;
+    border-radius: 999px;
+    padding: 3px 9px;
+    vertical-align: 1px;
+  }
   .is-gg__footer {
     text-align: center;
     margin: 40px 0 0;
@@ -300,6 +389,46 @@
       "type": "url",
       "id": "footer_link",
       "label": "Bottom link"
+    },
+    {
+      "type": "header",
+      "content": "Gift sets row"
+    },
+    {
+      "type": "collection",
+      "id": "sets_collection",
+      "label": "Gift sets collection",
+      "info": "Every product in it appears as a card below the recipients. Hidden when empty."
+    },
+    {
+      "type": "text",
+      "id": "sets_eyebrow",
+      "label": "Eyebrow",
+      "default": "Two pieces, one story"
+    },
+    {
+      "type": "text",
+      "id": "sets_heading",
+      "label": "Heading",
+      "default": "Ready-made gift sets"
+    },
+    {
+      "type": "text",
+      "id": "sets_text",
+      "label": "Text",
+      "default": "Matching pieces chosen to be given together — at a little less than buying them apart."
+    },
+    {
+      "type": "text",
+      "id": "sets_tag",
+      "label": "Tag on the photo",
+      "default": "Gift set"
+    },
+    {
+      "type": "text",
+      "id": "sets_button",
+      "label": "Button label",
+      "default": "See the gift set"
     },
     {
       "type": "color",
