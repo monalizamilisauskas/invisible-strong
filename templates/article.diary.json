@@ -12,23 +12,15 @@
     "main": {
       "type": "diary-article",
       "blocks": {
-        "cta": {
-          "type": "cta",
-          "settings": {
-            "eyebrow": "A quiet reminder",
-            "heading": "Carry a reminder of your strength",
-            "text": "<p>Pieces made by a woman living with fibromyalgia — for the days that ask more of you than anyone sees.</p>",
-            "button_label": "Find Your Piece",
-            "link": "shopify://collections/gifts-that-say-i-believe-you"
-          }
-        },
         "featured_piece": {
           "type": "featured_piece",
           "settings": {
-            "product": "invisible-strong-ribbon-necklace-shop-240024-2071",
-            "eyebrow": "A reminder of your strength",
-            "text": "Made for the days that ask more of you than anyone sees.",
-            "button_label": "See This Piece"
+            "heading": "Wear a reminder of your strength",
+            "text": "Made for the days no one sees.",
+            "product_1": "invisible-strong-ribbon-necklace-shop-240024-2071",
+            "product_2": "to-my-mom-quiet-strength-necklace-shop-240024-3083",
+            "product_3": "spoon-day-blanket-shop-240024-2081660",
+            "button_label": "See Piece"
           }
         },
         "support_cause": {
@@ -42,7 +34,6 @@
         }
       },
       "block_order": [
-        "cta",
         "featured_piece",
         "support_cause"
       ],
