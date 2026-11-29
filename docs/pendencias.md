@@ -73,3 +73,10 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 5. **Grupo fora do site** — recomendação: grupo privado no Facebook (grátis, onde o público já está), com página "Our community" no site (regras, aviso, link de crise). Alternativas grátis: Geneva, Discord. Pagas, para quando crescer: Circle (~US$ 89/mês), Mighty Networks (~US$ 79/mês).
 
 **Atenção:** não foi encontrado app da Shopify confiável que transforme o blog em comunidade. Considerar a energia da dona da loja para moderar antes de abrir um grupo.
+
+## Blog Behind the Strength pronto para anúncios (29/11/2026)
+
+- No ar: topo compacto no celular, coluna de ~65 caracteres por linha, assinatura com o ícone da marca (sem foto pessoal), tempo de leitura arredondado para cima e newsletter no rodapé.
+- Ordem: pergunta → **Featured pieces** (vitrine de 3 peças) → **Support the cause** → Follow the diary → compartilhar → comentários.
+- Vitrine: produtos padrão no editor (Ribbon Necklace, To My Mom, Spoon Day Blanket); cada relato pode ter os seus pelo metacampo `custom.diary_products` (lista de produtos). **Pendente:** criar a definição desse metacampo no painel (prompt do Sidekick em 29/11).
+- **Lição:** nome de bloco no schema tem no máximo 25 caracteres. Acima disso, a Shopify recusa o arquivo na sincronização com o GitHub, e o Theme Check não avisa.
