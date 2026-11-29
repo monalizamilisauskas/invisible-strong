@@ -432,12 +432,28 @@
         "padding-block-start": 16,
         "padding-block-end": 40
       }
+    },
+    "gift_set_spotlight": {
+      "type": "gift-set-spotlight",
+      "settings": {
+        "match": "Gift Set",
+        "badge": "New",
+        "eyebrow": "Gift set",
+        "text": "The To My Friend necklace and its matching mug — one story, told twice. For the friend who shows up, even on the hard days.",
+        "included": "To My Friend — Saved You a Spoon Necklace, with message card and gift box\nSaved You a Spoon Mug, 11 oz, in pink, black or midnight blue",
+        "button_label": "Shop the gift set",
+        "collection_handle": "gift-sets",
+        "link_label": "See all gift sets",
+        "note": "Ships in two packages — the necklace in its gift box, the mug separately.",
+        "background_color": "#fbf8fc"
+      }
     }
   },
   "order": [
     "hero_slideshow",
     "hero_jVaWmY",
     "needs_cards",
+    "gift_set_spotlight",
     "custom_liquid_zrdA3C",
     "founder_story",
     "custom_liquid_RUqFEM",
