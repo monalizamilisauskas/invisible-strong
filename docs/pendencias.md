@@ -7,7 +7,7 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 | Produto | Situação | Por que faz sentido |
 |---|---|---|
 | Mantas ("Spoon Day Blanket") | já existe | combina com os "spoon days" — conferir se está na coleção "For spoon days" |
-| Canecas | "Not Fine, But Still Here Mug" no ar (28/11/2026, US$ 21.95 / 24.95, Black/Pink/Midnight Blue). Artes prontas: "Saved you a spoon." (par do colar To My Friend → kit), "Invisible illness. Visible strength.", "Resting is part of the strength.", "Still rising, even on slow days.". Reserva: "Low-spoon day. Be gentle.", "Powered by coffee, grace, and my last spoon." | presente barato, muito vendido nesse nicho |
+| Canecas | "Not Fine, But Still Here Mug" no ar (28/11/2026, US$ 21.95 / 24.95, Black/Pink/Midnight Blue). "Resting Is Part of the Strength Mug" (Black Ceramic) e "Saved You a Spoon Mug" (Color Accent) no ar (29/11/2026). Próximo passo: kit "To My Friend" (colar + caneca Saved you a spoon) na coleção Gift Sets. Artes prontas (mug2, v3): "Invisible illness. Visible strength.", "Resting is part of the strength.", "Still rising, even on slow days.". Reserva: "Low-spoon day. Be gentle.", "Powered by coffee, grace, and my last spoon." | presente barato, muito vendido nesse nicho |
 | Meias aconchegantes | a criar | presente pequeno, bom para acrescentar no carrinho |
 | Pulseiras e brincos com a fita/borboleta | a criar | completam a linha de joias e permitem kits |
 | Planner / diário de sintomas (PDF digital) | a criar | útil de verdade; margem alta; entrega automática |
