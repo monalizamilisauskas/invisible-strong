@@ -216,6 +216,22 @@
             {%- if form.errors -%}
               <p class="is-diary-follow__error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
             {%- endif -%}
+            <label class="visually-hidden" for="diary-follow-email">Email</label>
+            <input
+              id="diary-follow-email"
+              type="email"
+              name="contact[email]"
+              placeholder="Your email"
+              autocomplete="email"
+              required
+            >
+            <button type="submit">{{ section.settings.follow_button }}</button>
+          {%- endif -%}
+        {%- endform -%}
+        <p class="is-diary-follow__note">{{ section.settings.follow_note }}</p>
+        {%- render 'brand-social', label: 'New pieces & shop news on' -%}
+      </aside>
+    {%- endif -%}
 
     <div class="is-diary-share">
       <p class="is-diary-share__label">{{ section.settings.share_label }}</p>
@@ -262,23 +278,6 @@
         </li>
       </ul>
     </div>
-
-            <label class="visually-hidden" for="diary-follow-email">Email</label>
-            <input
-              id="diary-follow-email"
-              type="email"
-              name="contact[email]"
-              placeholder="Your email"
-              autocomplete="email"
-              required
-            >
-            <button type="submit">{{ section.settings.follow_button }}</button>
-          {%- endif -%}
-        {%- endform -%}
-        <p class="is-diary-follow__note">{{ section.settings.follow_note }}</p>
-        {%- render 'brand-social', label: 'New pieces & shop news on' -%}
-      </aside>
-    {%- endif -%}
 
 
     {%- if blog.comments_enabled? -%}
