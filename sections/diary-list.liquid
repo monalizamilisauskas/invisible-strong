@@ -106,6 +106,39 @@
       {%- endif -%}
     {%- endpaginate -%}
 
+    {%- if section.settings.show_shop -%}
+      {%- capture list_cards -%}
+        {%- if section.settings.shop_product_1 != blank -%}
+          {% render 'diary-piece-card', product: section.settings.shop_product_1, button_label: section.settings.shop_button_label %}
+        {%- endif -%}
+        {%- if section.settings.shop_product_2 != blank -%}
+          {% render 'diary-piece-card', product: section.settings.shop_product_2, button_label: section.settings.shop_button_label %}
+        {%- endif -%}
+        {%- if section.settings.shop_product_3 != blank -%}
+          {% render 'diary-piece-card', product: section.settings.shop_product_3, button_label: section.settings.shop_button_label %}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign list_cards = list_cards | strip -%}
+      {%- if list_cards != blank -%}
+        <section class="is-diary-pieces is-diary-list__pieces" aria-labelledby="DiaryListPieces-{{ section.id }}">
+          <h2 id="DiaryListPieces-{{ section.id }}" class="is-diary-pieces__title">{{ section.settings.shop_heading }}</h2>
+          {%- if section.settings.shop_text != blank -%}
+            <p class="is-diary-pieces__text">{{ section.settings.shop_text }}</p>
+          {%- endif -%}
+          <ul class="is-diary-pieces__list" role="list">
+            {{ list_cards }}
+          </ul>
+          {%- if section.settings.shop_link_label != blank -%}
+            <p class="is-diary-list__pieces-more">
+              <a href="{{ section.settings.shop_link | default: '/collections/all' }}">
+                {{- section.settings.shop_link_label }} <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          {%- endif -%}
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+
     {%- if section.settings.show_signup -%}
       <aside class="is-diary-signup">
         <p class="is-diary-eyebrow">{{ section.settings.signup_eyebrow }}</p>
@@ -366,6 +399,21 @@
     text-align: center;
     font-size: 18px;
   }
+  .is-diary-list__pieces {
+    margin-top: 72px;
+  }
+  .is-diary-list__pieces-more {
+    margin: 18px 0 0;
+    text-align: center;
+  }
+  .is-diary-list__pieces-more a {
+    color: #5b3f8c;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px solid #c9a86a;
+    padding-bottom: 2px;
+  }
   .is-diary-signup {
     margin-top: 72px;
     padding: 48px 36px;
@@ -450,6 +498,13 @@
       flex-direction: column;
     }
   }
+  @media (max-width: 560px) {
+    .is-diary-list__pieces .is-diary-pieces__list {
+      margin: 0 -16px;
+      padding: 4px 16px 14px;
+      scroll-padding: 0 16px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .is-diary-card {
       transition: none;
@@ -531,6 +586,61 @@
     {
       "type": "header",
       "content": "Spoon Diary signup"
+    },
+    {
+      "type": "header",
+      "content": "Shop the pieces"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop",
+      "label": "Show the pieces",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Heading",
+      "default": "Wear a reminder of your strength"
+    },
+    {
+      "type": "text",
+      "id": "shop_text",
+      "label": "Subtitle",
+      "default": "Made for the days no one sees."
+    },
+    {
+      "type": "product",
+      "id": "shop_product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "product",
+      "id": "shop_product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "product",
+      "id": "shop_product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "text",
+      "id": "shop_button_label",
+      "label": "Card button label",
+      "default": "See Piece"
+    },
+    {
+      "type": "text",
+      "id": "shop_link_label",
+      "label": "Link below the pieces",
+      "default": "Explore the collection"
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Link",
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",

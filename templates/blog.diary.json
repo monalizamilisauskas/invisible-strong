@@ -26,7 +26,16 @@
         "signup_heading": "Get new entries in your inbox",
         "signup_text": "Gentle notes for low-spoon days, stories from our community and first access to new pieces. No spam — just support.",
         "signup_button": "Join",
-        "signup_success": "Thank you for joining — see you in your inbox."
+        "signup_success": "Thank you for joining — see you in your inbox.",
+        "show_shop": true,
+        "shop_heading": "Wear a reminder of your strength",
+        "shop_text": "Made for the days no one sees.",
+        "shop_product_1": "invisible-strong-ribbon-necklace-shop-240024-2071",
+        "shop_product_2": "to-my-mom-quiet-strength-necklace-shop-240024-3083",
+        "shop_product_3": "spoon-day-blanket-shop-240024-2081660",
+        "shop_button_label": "See Piece",
+        "shop_link_label": "Explore the collection",
+        "shop_link": "/collections/all"
       }
     }
   },
