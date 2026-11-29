@@ -19,7 +19,11 @@
   assign piece_title = section.settings.piece_title
   assign piece_text = section.settings.piece_text
   assign box_text = section.settings.box_text
+  assign box_title = section.settings.box_title
+  assign is_set = false
   if p.tags contains 'gift-set'
+    assign is_set = true
+    assign box_title = section.settings.set_box_title
     assign piece_title = section.settings.set_title
     assign piece_text = section.settings.set_text
     assign box_text = section.settings.set_box_text
@@ -69,15 +73,24 @@
 
         <li class="is-gift__card">
           <span class="is-gift__media is-gift__media--icon" aria-hidden="true">
+            {%- if is_set -%}
+              <svg viewBox="0 0 64 64">
+                <path d="M6 26 20 20l14 6v18l-14 6-14-6z"/>
+                <path d="M6 26l14 6 14-6M20 32v18"/>
+                <path d="M34 22l12-5 12 5v15l-12 5-12-5z"/>
+                <path d="M34 22l12 5 12-5M46 27v15"/>
+              </svg>
+            {%- else -%}
             <svg viewBox="0 0 64 64">
-              <rect x="10" y="24" width="44" height="30" rx="3"/>
-              <rect x="7" y="17" width="50" height="9" rx="2"/>
-              <path d="M32 17v37"/>
-              <path d="M32 17c-3-7-12-8-12-2.5S28 17 32 17c4 0 12 .5 12-2.5S35 10 32 17z"/>
-            </svg>
+                <rect x="10" y="24" width="44" height="30" rx="3"/>
+                <rect x="7" y="17" width="50" height="9" rx="2"/>
+                <path d="M32 17v37"/>
+                <path d="M32 17c-3-7-12-8-12-2.5S28 17 32 17c4 0 12 .5 12-2.5S35 10 32 17z"/>
+              </svg>
+            {%- endif -%}
           </span>
           <span class="is-gift__step">3</span>
-          <h3 class="is-gift__card-title">{{ section.settings.box_title }}</h3>
+          <h3 class="is-gift__card-title">{{ box_title }}</h3>
           <p class="is-gift__card-text">{{ box_text }}</p>
         </li>
       </ol>
@@ -407,10 +420,16 @@
       "default": "Two pieces that tell the same story, chosen to be given together."
     },
     {
+      "type": "text",
+      "id": "set_box_title",
+      "label": "Card 3 title",
+      "default": "Ships in two packages"
+    },
+    {
       "type": "textarea",
       "id": "set_box_text",
       "label": "Card 3 text",
-      "default": "The necklace arrives gift-boxed with its card; the mug follows in its own package."
+      "default": "The necklace arrives in its gift box with the message card. The mug ships separately in its own protective packaging — it isn't gift-wrapped."
     },
     {
       "type": "header",
