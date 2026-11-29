@@ -73,12 +73,47 @@
           endif
         -%}
 
+        {%- liquid
+          # Invisible Strong: shorter labels for bundle options such as
+          # "To My Friend — Saved You a Spoon Necklace (Box Choice)" -> "Gift box"
+          assign option_label = product_option.name
+          if product_option.name contains '(' and product_option.name contains ')'
+            assign option_inner = product_option.name | split: '(' | last | split: ')' | first | strip
+            assign option_prefix = ''
+            if product_option.name contains 'Mug'
+              assign option_prefix = 'Mug'
+            elsif product_option.name contains 'Necklace'
+              assign option_prefix = 'Necklace'
+            elsif product_option.name contains 'Crewneck'
+              assign option_prefix = 'Crewneck'
+            endif
+            case option_inner
+              when 'Box Choice'
+                assign option_label = 'Gift box'
+              when 'Accent Color'
+                assign option_label = option_prefix | append: ' color' | strip
+              when 'Title'
+                assign option_label = option_prefix | append: ' size' | strip
+              else
+                if option_prefix == blank
+                  assign option_label = option_inner
+                else
+                  assign option_inner_lower = option_inner | downcase
+                  assign option_label = option_prefix | append: ' ' | append: option_inner_lower
+                endif
+            endcase
+            if option_label == blank
+              assign option_label = option_inner
+            endif
+          endif
+        -%}
+
         {%- if product_option.values.size == 1 and variant_style != 'swatch' -%}
           <div
             class="variant-option"
             data-testid="variant-option-single"
           >
-            {{- product_option.name | escape -}}
+            {{- option_label | escape -}}
             <span
               class="variant-option__swatch-value"
               data-testid="variant-option-single-value"
@@ -94,7 +129,7 @@
             {{ option_id_attribute }}
           >
             <legend>
-              {{ product_option.name | escape -}}
+              {{ option_label | escape -}}
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
@@ -190,7 +225,7 @@
           %}
 
           <div class="variant-option variant-option--dropdowns">
-            <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ product_option.name | escape }}</label>
+            <label for="Option-{{ block.id }}-{{ forloop.index0 }}">{{ option_label | escape }}</label>
             <div
               class="variant-option__select-wrapper"
               style="
