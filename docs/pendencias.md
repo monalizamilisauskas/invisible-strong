@@ -23,6 +23,23 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 - **Regra:** todo produto que não é colar (canecas, moletons, mantas, chaveiros) precisa da tag `no-message-card`; sem ela, a página e o carrinho prometem o cartão de mensagem. As duas canecas já têm (28/11/2026). Conferir moletons e mantas.
 
 - Abas **Size & fit** e **Fabric & care** do **Butterfly Crewneck**: preenchidas em 28/11/2026 (Bella+Canvas 3945, S–2XL). Confirmar no catálogo da ShineOn; depois preencher os outros moletons da mesma forma.
+- Abas **Size & fit** e **Fabric & care** dos **6 colares**: preenchidas e conferidas no site em 29/11/2026 (dados da ShineOn: Forever Love, Love Knot, Interlocking Hearts, Eternal Hope, Alluring Beauty). Pendências: (1) perguntar à ShineOn o metal da base do **Forever Love** (To My Daughter) — o texto não diz "stainless steel"; (2) a variante "14k White Gold Finish" do **To My Mom** é, na verdade, aço + ouro rosé — confirmar com a ShineOn se pode renomear sem quebrar a ligação com a Shopify; (3) não escrever "hypoallergenic" sem confirmação.
+
+## Preços e margem (29/11/2026)
+
+- Preços novos salvos pelo Sidekick e conferidos no site: colares 59.95 (14K padrão) / 79.95 (14K luxo) / 69.95 (18K padrão) / 89.95 (18K luxo); To My Wife 59.95 / 79.95; 8 moletons 54.95; chaveiro 24.95 (prata) / 29.95 (ouro). Ecobag e manta sem mudança.
+- **Os preços que valem são os da Shopify** — a ShineOn não envia mudança de preço para a loja.
+- Custos ShineOn (base): colares ~US$ 15–16 (14K padrão), 20 (18K padrão), 27.50–28.50 (luxo 14K), 32.50 (luxo 18K); moletom Bella+Canvas 3945 US$ 25.50; manta 15.99 / 42.50; chaveiro 11.50 / 16.50; ecobag 15.37 (16×16) / 17.04 (18×18). Frete EUA: US$ 6.31 + 4.95 por item adicional.
+- Lucro bruto (após peça, frete e taxa): colar 14K padrão ~US$ 36.60; 14K luxo ~43.50; 18K padrão ~41.30; 18K luxo ~48.20; moletom ~21.25; manta 30×40 ~21; manta 60×80 ~43; chaveiro ~6; ecobag ~7–8.
+- **Anúncios:** colares são o carro-chefe (CPA alvo ~US$ 20); moletom, manta, chaveiro, ecobag e canecas entram em remarketing, kits e orgânico. Pesquisa de mercado: concorrentes Shopify com o mesmo colar cobram 59.95 / 79.95 — preço alinhado. Não usar preço riscado falso.
+- **A calcular:** margem das 3 canecas (falta o custo da ShineOn).
+
+## Redes sociais (28–29/11/2026)
+
+- **Facebook** (página Invisible Strong, ID 1509511732244360) e **Instagram** @invisiblestrong ligados ao app "Auryx Criativos" da dona da loja (Graph API). Token salvo como credencial no ambiente "Invisible Strong" (não expira; acesso a dados até 26/02/2027 — renovar antes).
+- 20 posts com a identidade da marca: posts 1 e 2 publicados nas duas redes; 3 a 20 agendados no Facebook (21h30 de Brasília, até 17/12/2026). Tarefa agendada "Instagram: espelhar post diário do Facebook (Invisible Strong)" publica cada um no Instagram às 21h35 e não repete post já publicado. Apagar a tarefa depois de 17/12.
+- **Próximos:** campanha de Natal (só colares; prazo de pedido ~15/12), criativos com fotos reais quando as amostras da ShineOn chegarem, conta de anúncios separada da Auryx, Pinterest.
+- Rodapé do site: conferir se o link do Facebook (`profile.php?id=61596700935142`) é a página nova.
 - **SEO no Google:** títulos e meta descrições da home e dos três produtos da estreia salvos em 28/11/2026. Próximos passos: (1) **Google Search Console** — verificado em 28/11/2026 (tag em `snippets/meta-tags.liquid`; não remover). Sitemap enviado e indexação da home e do blog solicitada. Olhar "Desempenho" em 1–2 semanas; (2) app **Google & YouTube** instalado e Merchant Center conectado em 28/11/2026 (sem anúncios pagos; Analytics pulado — a propriedade sugerida era de outro site). 17 produtos ativos publicados no canal; Package Protection em rascunho e fora de todos os canais. Conferir em 3–5 dias úteis os aprovados (aviso "No Google Ads account linked" pode ser ignorado); (3) fazer o mesmo SEO nos outros produtos. Endereço do Ribbon Necklace com números (`-shop-240024-2071`): só trocar avisando o Claude, porque a capa da home e o Gift Guide apontam para ele.
 - **"What our community says"** na home: montar quando houver 3–5 avaliações reais no Judge.me.
 - **"Made to order in the US"**: confirmar com a ShineOn onde cada produto é feito/enviado antes de voltar a usar a frase.
