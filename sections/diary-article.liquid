@@ -85,7 +85,7 @@
       text), shown right after the signature. "P.S." is added automatically
       unless the text already starts with it.
     {%- endcomment -%}
-    <!-- mf-debug:{%- for mf in article.metafields.custom -%} {{ mf | first }}={{ mf | last | json | escape | truncate: 80 }};{%- endfor -%} -->
+    <!-- mf-debug:{%- for ns in article.metafields -%} [{{ ns | first }}:{%- for mf in ns[1] -%} {{ mf | first }};{%- endfor -%}]{%- endfor -%} -->
     {%- assign diary_ps = article.metafields.custom.diary_ps.value | strip -%}
     {%- if diary_ps != blank -%}
       {%- assign ps_start = diary_ps | slice: 0, 4 | upcase -%}
