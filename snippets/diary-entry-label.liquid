@@ -1,0 +1,32 @@
+{%- comment -%}
+  Label for a Behind the Strength card: "Entry N" for diary entries,
+  "Guide" for articles tagged "Guide" (evergreen guides). Guides are left
+  out of the entry count, so diary numbering stays 1, 2, 3...
+
+  Accepts:
+  - article: the article on the card
+  - articles: the list being looped (newest first)
+  - base: the plain position number (count of all articles from this one
+    down to the oldest)
+
+  Guides older than this article are counted only within `articles`
+  (the current page of the list), which is exact while the blog fits on
+  one page.
+{%- endcomment -%}
+{%- if article.tags contains 'Guide' -%}
+  Guide
+{%- else -%}
+  {%- liquid
+    assign n = base
+    assign passed = false
+    for a in articles
+      if passed and a.tags contains 'Guide'
+        assign n = n | minus: 1
+      endif
+      if a.id == article.id
+        assign passed = true
+      endif
+    endfor
+  -%}
+  Entry {{ n }}
+{%- endif -%}

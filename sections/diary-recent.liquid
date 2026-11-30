@@ -59,7 +59,7 @@
                     </svg>
                   </span>
                 {%- endif -%}
-                <span class="is-diary-recent__number">Entry {{ entry_number }}</span>
+                <span class="is-diary-recent__number">{% render 'diary-entry-label', article: article, articles: diary_blog.articles, base: entry_number %}</span>
               </span>
               <span class="is-diary-recent__body">
                 <span class="is-diary-recent__meta">

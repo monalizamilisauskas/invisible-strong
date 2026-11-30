@@ -21,7 +21,8 @@ A dona da loja envia o relato do dia **em português** (do jeito que sair, com o
    - título em inglês;
    - etiqueta do dia (tag), ex.: `Low-spoon day`, `A gentle day`, `Flare day`, `Small win`;
    - resumo (1–2 frases que dão vontade de ler);
-   - meta descrição com até 160 caracteres;
+   - **título SEO** (o que aparece no Google, até ~60 caracteres, sem "| Invisible Strong", porque o tema já acrescenta) começando pelas palavras que as pessoas pesquisam (ex.: "Fibromyalgia Fatigue: …", "Fibro Fog …"); o título do post continua o do diário;
+   - meta descrição com até 160 caracteres, com a palavra "fibromyalgia";
    - endereço curto em inglês (handle);
    - "Diary question": mensagem final de acolhimento + pergunta ao leitor (sai do corpo do texto);
    - frase de destaque formatada como citação (`<blockquote>`);

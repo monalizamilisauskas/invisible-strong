@@ -86,6 +86,13 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 - **Relato 4** ("Sunday, 1:53 AM…", 30/11/2026): no ar com P.S., pergunta, 3 produtos e autor Monalisa Ferreira. Post nas redes feito. **Pendente:** e-mail para os seguidores do diário (Messaging, modelo "Diary entry") e trocar a capa (repetia a cena de cama do relato 2) se ainda não trocou.
 - **Regra:** autor dos relatos sempre "Monalisa Ferreira"; um único prompt para o Sidekick.
 
+## Blog no Google (combinado em 30/11/2026)
+
+- **Títulos SEO** com palavras de busca em todos os relatos (prompt entregue em 30/11 para os relatos 1–4; os próximos já vêm assim).
+- **Guias** (textos que respondem perguntas; tag `Guide` = etiqueta "Guide" no card, fora da numeração dos relatos). 1º: "Gifts for Someone With Fibromyalgia: What Actually Helps" (handle `gifts-for-someone-with-fibromyalgia`), entregue em 30/11. Próximos: "What is a spoon day?", "What to say (and not say) to someone with fibromyalgia", "Fibro fog". Ritmo: ~1 por mês, a partir das experiências da Monalisa.
+- Ligar relatos ↔ guias ↔ produtos; Pinterest; The Mighty; comunidades (sem propaganda).
+- Search Console: olhar "Desempenho" por volta de 15/12/2026.
+
 ## Auditoria do site (29–30/11/2026)
 
 Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recomendações, P0–P3).
