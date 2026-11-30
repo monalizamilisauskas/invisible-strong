@@ -53,6 +53,10 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
+## Calendário de datas comemorativas
+
+As datas do ano (EUA), os prazos e as ideias de produto e banner ficam em `docs/calendario.md`. **Cerca de 8 semanas antes de cada data**, o Claude lembra a dona da loja e propõe produto, banner (slide da capa com "Show until") e posts. Atualizar o arquivo a cada ano.
+
 ## Pendências
 
 Ideias e tarefas combinadas para depois ficam em `docs/pendencias.md`. Consulte esse arquivo quando a dona da loja perguntar o que ficou pendente, e atualize-o quando algo for feito ou combinado.
