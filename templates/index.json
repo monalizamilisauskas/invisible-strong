@@ -12,6 +12,22 @@
     "hero_slideshow": {
       "type": "hero-slideshow",
       "blocks": {
+        "slide_xmas": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Capa_2.jpg",
+            "image_position": "30%",
+            "mobile_focus_x": 75,
+            "eyebrow": "🎄 Christmas gifts",
+            "title": "The gift that says\nI believe you.",
+            "text": "Necklaces with a heartfelt message card, ready to give. Order by Dec 15 for Christmas delivery.",
+            "button_label": "Shop the necklaces",
+            "button_link": "shopify://collections/gifts-that-say-i-believe-you",
+            "button2_label": "Read the gift guide",
+            "button2_link": "/blogs/behind-the-strength/gifts-for-someone-with-fibromyalgia",
+            "show_until": "2026-12-15"
+          }
+        },
         "slide_1": {
           "type": "slide",
           "settings": {
@@ -78,6 +94,7 @@
         }
       },
       "block_order": [
+        "slide_xmas",
         "slide_1",
         "slide_2",
         "slide_3",
