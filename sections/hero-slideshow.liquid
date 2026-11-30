@@ -4,6 +4,9 @@
   - Desktop: text over the image (soft cream gradient on the left).
   - Mobile: image on top, text below on the cream background.
   - Respects "reduce motion": no auto-advance and videos paused.
+  - Phones never download the videos: they get a light image instead
+    (the video only starts on screens 750px and wider).
+  - Optional second button (e.g. "Read Monalisa's story") next to the first.
 {%- endcomment -%}
 
 {%- liquid
@@ -40,7 +43,7 @@
         assign focus_x = block.settings.mobile_focus_x | default: 50
         assign poster = nil
         if block.settings.image != blank
-          assign poster = block.settings.image | image_url: width: 1920
+          assign poster = block.settings.image | image_url: width: 1600
         endif
       -%}
       <div
@@ -55,18 +58,46 @@
       >
         <div class="is-hs__media">
           {%- if block.settings.video != blank -%}
+            {%- comment -%}
+              No autoplay/poster in the markup: the script below sets the
+              poster and plays the video only on larger screens, so phones
+              load just the small image underneath.
+            {%- endcomment -%}
             {{
               block.settings.video
               | video_tag:
-                poster: poster,
-                autoplay: is_first,
+                autoplay: false,
                 loop: true,
                 controls: false,
                 muted: true,
                 playsinline: true,
-                class: 'is-hs__img',
-                data-is-hs-video: ''
+                preload: 'none',
+                class: 'is-hs__img is-hs__img--video',
+                data-is-hs-video: '',
+                data-poster: poster
             }}
+            {%- if block.settings.image != blank -%}
+              {%- liquid
+                if is_first
+                  assign m_loading = 'eager'
+                  assign m_priority = 'high'
+                else
+                  assign m_loading = 'lazy'
+                  assign m_priority = 'auto'
+                endif
+              -%}
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  class: 'is-hs__img is-hs__img--mobile',
+                  widths: '450, 600, 900, 1200',
+                  sizes: '100vw',
+                  loading: m_loading,
+                  fetchpriority: m_priority,
+                  alt: block.settings.image.alt
+              }}
+            {%- endif -%}
           {%- elsif block.settings.image != blank -%}
             {%- liquid
               if is_first
@@ -106,14 +137,27 @@
             {%- if block.settings.text != blank -%}
               <p class="is-hs__text">{{ block.settings.text }}</p>
             {%- endif -%}
-            {%- if block.settings.button_label != blank -%}
-              <a
-                class="is-hs__btn"
-                href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
-                {% unless is_first %}tabindex="-1"{% endunless %}
-              >
-                {{- block.settings.button_label -}}
-              </a>
+            {%- if block.settings.button_label != blank or block.settings.button2_label != blank -%}
+              <div class="is-hs__actions">
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    class="is-hs__btn"
+                    href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
+                    {% unless is_first %}tabindex="-1"{% endunless %}
+                  >
+                    {{- block.settings.button_label -}}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.button2_label != blank -%}
+                  <a
+                    class="is-hs__btn is-hs__btn--ghost"
+                    href="{{ block.settings.button2_link | default: '/pages/our-story' }}"
+                    {% unless is_first %}tabindex="-1"{% endunless %}
+                  >
+                    {{- block.settings.button2_label -}}
+                  </a>
+                {%- endif -%}
+              </div>
             {%- endif -%}
           </div>
         </div>
@@ -151,8 +195,23 @@
     root.dataset.ready = 'true';
     var slides = Array.prototype.slice.call(root.querySelectorAll('[data-is-hs-slide]'));
     var dots = Array.prototype.slice.call(root.querySelectorAll('[data-is-hs-dot]'));
-    if (slides.length < 2) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 750px)') : { matches: true };
+
+    // Videos only on larger screens; phones keep the light image.
+    function setupVideos() {
+      if (!wide.matches) return;
+      root.querySelectorAll('[data-is-hs-video]').forEach(function (v) {
+        if (!v.getAttribute('poster') && v.dataset.poster) v.setAttribute('poster', v.dataset.poster);
+        v.setAttribute('preload', 'metadata');
+      });
+      var first = root.querySelector('[data-is-hs-slide].is-active [data-is-hs-video]');
+      if (first && !reduce) { var p0 = first.play(); if (p0 && p0.catch) p0.catch(function () {}); }
+    }
+    setupVideos();
+    if (wide.addEventListener) wide.addEventListener('change', setupVideos);
+
+    if (slides.length < 2) return;
     var autoplay = root.dataset.autoplay === 'true' && !reduce;
     var speed = parseInt(root.dataset.speed, 10) || 6000;
     var current = 0;
@@ -172,7 +231,7 @@
         s.querySelectorAll('a').forEach(function (a) { if (active) { a.removeAttribute('tabindex'); } else { a.setAttribute('tabindex', '-1'); } });
         var video = s.querySelector('[data-is-hs-video]');
         if (video && !reduce) {
-          if (active) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); }
+          if (active && wide.matches) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); }
         }
       });
       dots.forEach(function (d, i) {
@@ -307,6 +366,24 @@
   .is-hs__btn:focus-visible {
     background: #4a2f75;
   }
+  .is-hs__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .is-hs__btn--ghost {
+    background: rgba(255, 255, 255, 0.85);
+    color: #5b3f8c;
+    box-shadow: inset 0 0 0 1.5px #5b3f8c;
+  }
+  .is-hs__btn--ghost:hover,
+  .is-hs__btn--ghost:focus-visible {
+    background: #fff;
+    color: #4a2f75;
+  }
+  .is-hs__img--mobile {
+    display: none;
+  }
   .is-hs__controls {
     position: absolute;
     z-index: 2;
@@ -373,8 +450,14 @@
     }
     .is-hs__media {
       position: relative;
-      height: 100vw;
-      max-height: 520px;
+      height: 80vw;
+      max-height: 440px;
+    }
+    .is-hs__img--video {
+      display: none;
+    }
+    .is-hs__img--mobile {
+      display: block;
     }
     .is-hs__img {
       object-position: var(--hs-focus-x, 50%) top;
@@ -384,16 +467,37 @@
     }
     .is-hs__content {
       height: auto;
-      padding: 26px 20px 44px;
+      padding: 22px 20px 40px;
       display: block;
     }
     .is-hs__title {
-      font-size: 38px;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .is-hs__text {
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .is-hs__actions {
+      flex-wrap: nowrap;
+      gap: 10px;
+    }
+    .is-hs__btn {
+      flex: 1 1 0;
+      text-align: center;
+      padding: 13px 12px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .is-hs__btn:only-child {
+      flex: 0 1 auto;
+      padding: 13px 26px;
     }
     .is-hs__controls {
       left: 50%;
       bottom: auto;
-      top: calc(min(100vw, 520px) - 46px);
+      top: calc(min(80vw, 440px) - 46px);
       transform: translateX(-50%);
     }
     .is-hs__arrow {
@@ -518,6 +622,17 @@
           "type": "url",
           "id": "button_link",
           "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "button2_label",
+          "label": "Second button label (optional)",
+          "info": "Outlined button next to the first, e.g. \"Read Monalisa's story\"."
+        },
+        {
+          "type": "url",
+          "id": "button2_link",
+          "label": "Second button link"
         }
       ]
     }

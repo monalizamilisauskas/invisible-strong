@@ -103,4 +103,6 @@ Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recom
 - Data-limite do Natal (confirmar com a ShineOn) na barra e nos produtos.
 - Coleção "Página inicial" (frontpage): conferir uso e despublicar.
 
-**Pendente (tema, próximos PRs):** autoria no topo do relato, vitrine por relato com frase da Monalisa, "Add to cart" em roxo escuro, home mais leve no celular com 2 botões e vitrine em 2 colunas, "Best sellers" → "Where to begin", frete grátis (decidir US$ 75 ou colares).
+**Feito no tema (30/11/2026):** autoria no topo do relato ("By Monalisa Ferreira", foto pequena, link para Our Story; editável no modelo de post diary); "Add to cart" em roxo escuro (#5b3f8c, `assets/is-custom.css`); home no celular sem vídeo (só imagem leve), botões "Find Your Piece" + "Read Monalisa's story" lado a lado, vitrine "Most loved pieces" em 2 colunas com 4 peças e botão "Shop all pieces".
+
+**Pendente (tema, próximos PRs):** vitrine por relato com frase da Monalisa, "Best sellers" → "Where to begin", frete grátis (decidir US$ 75 ou colares).
