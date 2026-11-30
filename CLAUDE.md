@@ -49,6 +49,8 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 6. **Canais de vendas:** Loja virtual, Facebook & Instagram, Google & YouTube e Shop (o Package Protection fica fora de todos).
 7. **Frete:** o produto precisa ficar no **Perfil geral** (Standard US$ 6.95, grátis acima de US$ 95). Se o app da ShineOn colocar o produto no perfil de frete dele, tirar de lá (senão a cliente paga dois fretes e aparecem tarifas "Priority", que o plano Free da ShineOn não cumpre).
 
+**Kits de presente (app Shopify Bundles):** além do checklist acima, **cada peça do kit** (o colar, a caneca etc.) precisa estar no **Perfil geral** de frete — se uma peça ficar no perfil da ShineOn, a cliente paga dois fretes (aconteceu em 30/11/2026: US$ 12.94 em vez de US$ 6.95). Antes de divulgar um kit novo, pedir à dona da loja um **teste do checkout** com o kit no carrinho: deve aparecer **um frete só, US$ 6.95** (ou grátis a partir de US$ 95), sem opções "Priority"/"Express".
+
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
 ## Pendências
