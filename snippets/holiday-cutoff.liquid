@@ -1,0 +1,65 @@
+{%- comment -%}
+  Christmas order cut-off messages. They change on their own by date and
+  disappear after Dec 25.
+
+  Customer dates keep a one-day safety margin before the production
+  partner's cut-offs (ShineOn 2026, 3 AM Eastern):
+  - Necklaces: standard Dec 17, expedited Dec 21 (custom-item dates,
+    the earliest that could apply) -> we say Dec 15 / Express Dec 19.
+  - Everything else (mugs, blankets, apparel, totes, keychain, gift set
+    with a mug): standard Dec 12, no expedited -> we say Dec 10.
+
+  Accepts:
+  - context: 'bar' (announcement text) or 'product' (a <li> for the
+    product trust list)
+  - product: required for 'product'
+
+  Update the dates (and the year) here each holiday season.
+{%- endcomment -%}
+{%- liquid
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign msg = ''
+
+  if context == 'bar'
+    if today <= 20261210
+      assign msg = '🎄 Order by Dec 10 for Christmas delivery · Necklaces until Dec 15'
+    elsif today <= 20261215
+      assign msg = '🎄 Order necklaces by Dec 15 for Christmas delivery'
+    elsif today <= 20261219
+      assign msg = '🎄 Necklaces with Express shipping by Dec 19 arrive for Christmas'
+    endif
+  elsif context == 'product' and product
+    assign is_necklace = false
+    if product.type == 'Jewelry'
+      unless product.tags contains 'no-message-card' or product.tags contains 'gift-set'
+        assign is_necklace = true
+      endunless
+    endif
+
+    if is_necklace
+      if today <= 20261215
+        assign msg = '<strong>Christmas delivery:</strong> order by Dec 15 · Express shipping until Dec 19'
+      elsif today <= 20261219
+        assign msg = '<strong>Christmas delivery:</strong> choose Express shipping by Dec 19'
+      elsif today <= 20261225
+        assign msg = '<strong>Orders placed now</strong> will arrive after Christmas'
+      endif
+    else
+      if today <= 20261210
+        assign msg = '<strong>Christmas delivery:</strong> order by Dec 10'
+      elsif today <= 20261225
+        assign msg = '<strong>Orders placed now</strong> will arrive after Christmas'
+      endif
+    endif
+  endif
+-%}
+{%- if msg != blank -%}
+  {%- if context == 'product' -%}
+    <li class="is-trust__holiday">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>{{ msg }}<br><small>Estimated dates from our production partner; delivery isn't guaranteed.</small></span>
+    </li>
+  {%- else -%}
+    {{- msg -}}
+  {%- endif -%}
+{%- endif -%}
