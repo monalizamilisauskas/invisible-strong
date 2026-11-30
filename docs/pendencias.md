@@ -83,3 +83,22 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 - **Blog, conversão (29/11/2026):** P.S. por relato (metacampo `custom.diary_ps`, preencher à mão no post, porque o Sidekick não grava), compartilhar logo abaixo do P.S., "Keep reading" (anterior e próximo pela data de publicação), vitrine também na lista de relatos e "Message card included" nos cards dos colares.
 - **Desconto STRENGTH10** (10%, 1 uso por cliente, sem combinação, sem data de término): criado em 29/11/2026 e mostrado depois da inscrição no "Follow the diary" e no "The Spoon Diary". E-mail de boas-vindas (automação "Welcome new subscribers with a discount email", Messaging) com STRENGTH10 **ativado em 29/11/2026**. Ele dispara para toda nova assinatura de e-mail marketing (blog e rodapé). Não criar outra automação de boas-vindas.
 - **Pendente:** os produtos por relato (`custom.diary_products`) ainda chegam vazios ao tema e a vitrine mostra os padrão. Conferir no post se os produtos foram salvos.
+
+## Auditoria do site (29–30/11/2026)
+
+Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recomendações, P0–P3).
+
+**Feito:**
+- 37 imagens da ShineOn removidas das descrições de 16 produtos (texto preservado); meta descrições novas: To My Mom, Spoon Day Blanket, Heart Keychain.
+- Política de envio sem "made in the USA": "made to order and shipped to US addresses" / "made to order by our production partners".
+- Meta descrições: página inicial, Our Story, FAQ, Contact.
+- Barra de anúncio: "Message card with every necklace".
+
+**Pendente (painel):**
+- Excluir o blog vazio "Notícias"; trocar "Monaliza" por "Monalisa" na meta descrição do Behind the Strength (manual: Posts do blog → Gerenciar blogs).
+- Conteúdo da página **Our Story**: "Every piece here comes with a message card" → "Every necklace comes with a message card…".
+- Conteúdo da página **FAQ**: resposta do cartão (só colares têm) e produção "2–3" → "3–5 business days".
+- Data-limite do Natal (confirmar com a ShineOn) na barra e nos produtos.
+- Coleção "Página inicial" (frontpage): conferir uso e despublicar.
+
+**Pendente (tema, próximos PRs):** autoria no topo do relato, vitrine por relato com frase da Monalisa, "Add to cart" em roxo escuro, home mais leve no celular com 2 botões e vitrine em 2 colunas, "Best sellers" → "Where to begin", frete grátis (decidir US$ 75 ou colares).
