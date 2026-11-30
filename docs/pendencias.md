@@ -17,6 +17,10 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 **O Claude ajuda com:** título, descrição, Tagline e SEO em inglês; coleções; prompt do Sidekick; ajustes no tema. A criação do produto na ShineOn (modelo, arte, preço) é da dona da loja.
 
+## Kits novos (propostos em 30/11/2026, a decidir)
+
+Todos ≥ US$ 75 (frete grátis): **Quiet Strength Set** (To My Mom + caneca Resting, US$ 75.95, lucro ~36); **Little Reminders Set** (Ribbon Necklace + Heart Keychain prata, US$ 75.95, ~35); **Spoon Day Comfort Set** (manta 30×40 + caneca Saved You a Spoon + chaveiro, US$ 84.95, ~28); **Not Fine, But Still Here Set** (moletom + caneca Not Fine, US$ 75.95, ~26). Seguir o checklist de kit do CLAUDE.md (Bundles, tag gift-set, Perfil geral, teste do checkout).
+
 ## Outras pendências
 
 - **Shop / filtros (29/11/2026):** /collections manda para todos os produtos; filtros do Search & Discovery: Type (tipo de produto: Jewelry, Apparel, Home & Cozy), Price, Availability. Produto novo precisa do tipo de produto preenchido com um desses três valores. A Shop (/collections/all) é a coleção "All pieces" (automática, preço > 0, ordem manual): produto novo entra no fim; arrastar para a posição desejada. Package Protection só fica de fora enquanto for rascunho.
@@ -117,4 +121,4 @@ Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recom
 
 **Banner de Natal (30/11/2026):** 1º slide da capa ("🎄 Christmas gifts · The gift that says I believe you.", botões para os colares e o guia), some sozinho depois de 15/12 (campo "Show until" do slide). Foto provisória: Capa_2 (repete o slide 2) — trocar por imagem de Natal no editor (Personalizar › Hero slideshow › slide de Natal › Image).
 
-**Pendente (tema, próximos PRs):** vitrine por relato com frase da Monalisa, "Best sellers" → "Where to begin", frete grátis (decidir US$ 75 ou colares).
+**Pendente (tema, próximos PRs):** vitrine por relato com frase da Monalisa, "Best sellers" → "Where to begin", ~~frete grátis~~ **decidido e no ar em 30/11/2026: grátis a partir de US$ 75** (tarifa, política e tema). Perda de ~US$ 6.75 por pedido entre US$ 75 e 95; compensa com ~18% a mais de kits.
