@@ -4,8 +4,9 @@
 
   Customer dates keep a one-day safety margin before the production
   partner's cut-offs (ShineOn 2026, 3 AM Eastern):
-  - Necklaces: standard Dec 17, expedited Dec 21 (custom-item dates,
-    the earliest that could apply) -> we say Dec 15 / Express Dec 19.
+  - Necklaces: standard Dec 17 (custom-item date, the earliest that
+    could apply) -> we say Dec 15. No Express promise: the store is on
+    ShineOn's Free plan, which has no priority shipping (Side-Hustle+).
   - Everything else (mugs, blankets, apparel, totes, keychain, gift set
     with a mug): standard Dec 12, no expedited -> we say Dec 10.
 
@@ -25,8 +26,6 @@
       assign msg = '🎄 Order by Dec 10 for Christmas delivery · Necklaces until Dec 15'
     elsif today <= 20261215
       assign msg = '🎄 Order necklaces by Dec 15 for Christmas delivery'
-    elsif today <= 20261219
-      assign msg = '🎄 Necklaces with Express shipping by Dec 19 arrive for Christmas'
     endif
   elsif context == 'product' and product
     assign is_necklace = false
@@ -38,9 +37,7 @@
 
     if is_necklace
       if today <= 20261215
-        assign msg = '<strong>Christmas delivery:</strong> order by Dec 15 · Express shipping until Dec 19'
-      elsif today <= 20261219
-        assign msg = '<strong>Christmas delivery:</strong> choose Express shipping by Dec 19'
+        assign msg = '<strong>Christmas delivery:</strong> order by Dec 15'
       elsif today <= 20261225
         assign msg = '<strong>Orders placed now</strong> will arrive after Christmas'
       endif
