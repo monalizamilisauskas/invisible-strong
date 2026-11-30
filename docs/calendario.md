@@ -2,6 +2,8 @@
 
 Público: Estados Unidos. Use este calendário para planejar produto novo, banner da capa, posts e e-mails.
 
+**Alerta automático:** tarefa agendada "Calendário Invisible Strong: alertas de datas comemorativas" (dias 1 e 15 de cada mês, 15h23 de Brasília, notificação no celular) lista o que começar nas próximas 6 semanas. Se mudar alguma data aqui, a tarefa já lê este arquivo.
+
 ## Regra de prazos (vale para todas as datas)
 
 | Quando | O que fazer |
