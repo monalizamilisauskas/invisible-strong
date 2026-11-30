@@ -61,7 +61,7 @@
         aria-roledescription="slide"
         aria-label="{{ slide_i }} / {{ slide_count }}"
         {% unless is_first %}aria-hidden="true"{% endunless %}
-        style="--hs-pos-y: {{ pos_y }}; --hs-focus-x: {{ focus_x }}%;"
+        style="--hs-pos-y: {{ pos_y }}; --hs-focus-x: {{ focus_x }}%;{% if block.settings.text_backdrop != blank and block.settings.text_backdrop != 'default' %} --hs-overlay: rgba(247, 242, 236, 0.{{ block.settings.text_backdrop }});{% endif %}"
         data-is-hs-slide
         {{ block.shopify_attributes }}
       >
@@ -611,6 +611,19 @@
             { "value": "bottom", "label": "Bottom" }
           ],
           "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_backdrop",
+          "label": "Text background strength (desktop)",
+          "info": "Use a stronger value when the photo makes the text hard to read.",
+          "options": [
+            { "value": "default", "label": "Same as section" },
+            { "value": "70", "label": "70%" },
+            { "value": "85", "label": "85%" },
+            { "value": "95", "label": "95%" }
+          ],
+          "default": "default"
         },
         {
           "type": "range",
