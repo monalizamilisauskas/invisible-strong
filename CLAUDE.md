@@ -47,6 +47,7 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 4. **Google:** metacampo `mm-google-shopping.custom_product` = verdadeiro (produto personalizado, sem GTIN). Nunca inventar código de barras; o aviso "GTIN é recomendado" na Shopify pode ser ignorado.
 5. Título, descrição, Tagline e SEO em inglês.
 6. **Canais de vendas:** Loja virtual, Facebook & Instagram, Google & YouTube e Shop (o Package Protection fica fora de todos).
+7. **Frete:** o produto precisa ficar no **Perfil geral** (Standard US$ 6.95, grátis acima de US$ 95). Se o app da ShineOn colocar o produto no perfil de frete dele, tirar de lá (senão a cliente paga dois fretes e aparecem tarifas "Priority", que o plano Free da ShineOn não cumpre).
 
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
