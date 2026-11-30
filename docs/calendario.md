@@ -27,7 +27,7 @@ Datas de conscientização marcadas com **(conferir)** devem ser confirmadas no 
 | **14/02/2027** (dom) | Valentine's Day | **To My Wife — On the Hard Days**, Ribbon Necklace | "For the one who stays on the hard days" — presente para esposa/parceira | 20/12 |
 | **28/02/2027** | Rare Disease Day (último dia de fevereiro) | Ribbon Necklace, moletons | Post de conscientização (sem venda direta) | 31/01 |
 | **09/05/2027** (dom) | **Mother's Day** — maior data de presente do ano para a loja | **To My Mom — Quiet Strength**, To My Daughter, kit | "For the mom who never says how hard it is" | **14/03** |
-| **12/05/2027** | **Fibromyalgia Awareness Day** (maio inteiro como mês de conscientização) | Tudo em roxo: Ribbon Necklace, moletons "Invisible Strong", canecas | Data da marca: relato especial, campanha "Invisible pain. Visible strength.", talvez doação/causa | 15/03 |
+| **12/05/2027** | **Fibromyalgia Awareness Day** (maio inteiro como mês de conscientização) | Tudo em roxo: Ribbon Necklace, moletons "Invisible Strong", canecas (ideia: caneca "fita roxa + borboleta", ver `docs/pendencias.md`) | Data da marca: relato especial, campanha "Invisible pain. Visible strength.", talvez doação/causa | 15/03 |
 | **20/06/2027** (dom) | Father's Day | "I Love Someone Who Is Invisible Strong" Crewneck (para maridos e pais que apoiam) | "For the ones who stand beside us" | 25/04 |
 | **01/08/2027** (dom) | National Friendship Day / Sisters Day (1º domingo de agosto) | **To My Friend — Saved You a Spoon**, **To My Sister — Never Alone** | "Saved you a spoon" — amizade nos dias difíceis | 06/06 |
 | **Setembro 2027** | Pain Awareness Month (EUA) **(conferir)** | Canecas, manta, moletons | Série de relatos/guias; "What is a spoon day?" | 01/08 |
