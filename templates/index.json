@@ -15,7 +15,7 @@
         "slide_xmas": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Capa_2.jpg",
+            "image": "shopify://shop_images/Gift_box_on_knit_blanket.jpg",
             "image_position": "30%",
             "mobile_focus_x": 75,
             "eyebrow": "🎄 Christmas gifts",
@@ -35,12 +35,14 @@
             "video": "shopify://files/videos/hero-sala-video.mp4",
             "image_position": "40%",
             "mobile_focus_x": 85,
+            "eyebrow": "",
             "title": "Invisible pain.\nVisible strength.",
             "text": "Gifts created by a woman living with fibromyalgia — for every warrior fighting a battle no one can see, and for the people who love them.",
             "button_label": "Find Your Piece",
             "button_link": "shopify://collections/gifts-that-say-i-believe-you",
             "button2_label": "Read Monalisa's story",
-            "button2_link": "shopify://pages/our-story"
+            "button2_link": "shopify://pages/our-story",
+            "show_until": ""
           }
         },
         "slide_2": {
@@ -49,10 +51,14 @@
             "image": "shopify://shop_images/Capa_2.jpg",
             "image_position": "30%",
             "mobile_focus_x": 75,
+            "eyebrow": "",
             "title": "Three words she needs to hear:\nI believe you.",
             "text": "",
             "button_label": "Shop the necklace",
-            "button_link": "shopify://products/to-my-daughter-i-believe-you-necklace-shop-240024-8221"
+            "button_link": "shopify://products/to-my-daughter-i-believe-you-necklace-shop-240024-8221",
+            "button2_label": "",
+            "button2_link": "",
+            "show_until": ""
           }
         },
         "slide_3": {
@@ -62,10 +68,14 @@
             "video": "shopify://files/videos/capa-3-video.mp4",
             "image_position": "30%",
             "mobile_focus_x": 65,
+            "eyebrow": "",
             "title": "Not fine,\nbut still here.",
             "text": "",
             "button_label": "Shop the crewneck",
-            "button_link": "shopify://products/not-fine-but-still-here-crewneck-black-shop-240024-7296"
+            "button_link": "shopify://products/not-fine-but-still-here-crewneck-black-shop-240024-7296",
+            "button2_label": "",
+            "button2_link": "",
+            "show_until": ""
           }
         },
         "slide_4": {
@@ -74,10 +84,14 @@
             "image": "shopify://shop_images/Capa_4.jpg",
             "image_position": "center",
             "mobile_focus_x": 65,
+            "eyebrow": "",
             "title": "A quiet reminder\nof your strength.",
             "text": "",
             "button_label": "Shop the necklace",
-            "button_link": "shopify://products/invisible-strong-ribbon-necklace-shop-240024-2071"
+            "button_link": "shopify://products/invisible-strong-ribbon-necklace-shop-240024-2071",
+            "button2_label": "",
+            "button2_link": "",
+            "show_until": ""
           }
         },
         "slide_5": {
@@ -86,10 +100,14 @@
             "image": "shopify://shop_images/capa_5.jpg",
             "image_position": "center",
             "mobile_focus_x": 70,
+            "eyebrow": "",
             "title": "Every necklace comes with\na heartfelt message.",
             "text": "",
             "button_label": "Shop the jewelry",
-            "button_link": "shopify://collections/gifts-that-say-i-believe-you"
+            "button_link": "shopify://collections/gifts-that-say-i-believe-you",
+            "button2_label": "",
+            "button2_link": "",
+            "show_until": ""
           }
         }
       },
@@ -234,6 +252,8 @@
           "type": "card",
           "settings": {
             "collection": "gifts-that-say-i-believe-you",
+            "hero_match": "",
+            "hero_image_number": 1,
             "tag": "For someone you love",
             "title": "Gifts that say “I believe you”",
             "text": "Jewelry with a heartfelt message card, ready to give.",
@@ -245,6 +265,8 @@
           "type": "card",
           "settings": {
             "collection": "for-spoon-days",
+            "hero_match": "",
+            "hero_image_number": 1,
             "tag": "For you, on hard days",
             "title": "For spoon days",
             "text": "Soft crewnecks and cozy mugs for the days you need to rest.",
@@ -256,13 +278,13 @@
           "type": "card",
           "settings": {
             "collection": "",
+            "hero_match": "Resting",
+            "hero_image_number": 4,
             "tag": "Explore",
             "title": "Not sure yet?",
             "text": "Browse every piece — jewelry, cozy crewnecks, mugs and little everyday reminders.",
             "button_label": "Browse",
-            "show_price": false,
-            "hero_match": "Resting",
-            "hero_image_number": 4
+            "show_price": false
           }
         }
       },
