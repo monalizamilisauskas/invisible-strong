@@ -82,7 +82,7 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 - **Lição:** nome de bloco no schema tem no máximo 25 caracteres. Acima disso, a Shopify recusa o arquivo na sincronização com o GitHub, e o Theme Check não avisa.
 - **Blog, conversão (29/11/2026):** P.S. por relato (metacampo `custom.diary_ps`, preencher à mão no post, porque o Sidekick não grava), compartilhar logo abaixo do P.S., "Keep reading" (anterior e próximo pela data de publicação), vitrine também na lista de relatos e "Message card included" nos cards dos colares.
 - **Desconto STRENGTH10** (10%, 1 uso por cliente, sem combinação, sem data de término): criado em 29/11/2026 e mostrado depois da inscrição no "Follow the diary" e no "The Spoon Diary". E-mail de boas-vindas (automação "Welcome new subscribers with a discount email", Messaging) com STRENGTH10 **ativado em 29/11/2026**. Ele dispara para toda nova assinatura de e-mail marketing (blog e rodapé). Não criar outra automação de boas-vindas.
-- Produtos por relato (`custom.diary_products`): **funcionando** desde o relato 4 (preenchido à mão no post; conferido no site em 30/11/2026). Há uma definição repetida "Diary product" (singular) que o tema não usa: pode ser apagada (Configurações › Dados personalizados › Posts do blog).
+- Produtos por relato (`custom.diary_products`): **funcionando** desde o relato 4 (preenchido à mão no post; conferido no site em 30/11/2026). A definição repetida "Diary product" (singular) foi excluída em 30/11/2026.
 - **Relato 4** ("Sunday, 1:53 AM…", 30/11/2026): no ar com P.S., pergunta, 3 produtos e autor Monalisa Ferreira. Post nas redes feito. **Pendente:** e-mail para os seguidores do diário (Messaging, modelo "Diary entry") e trocar a capa (repetia a cena de cama do relato 2) se ainda não trocou.
 - **Regra:** autor dos relatos sempre "Monalisa Ferreira"; um único prompt para o Sidekick.
 
@@ -91,6 +91,7 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recomendações, P0–P3).
 
 **Feito:**
+- Our Story ("Every necklace comes with a message card") e FAQ (cartão só nos colares; produção 3–5 business days): no ar em 30/11/2026.
 - 37 imagens da ShineOn removidas das descrições de 16 produtos (texto preservado); meta descrições novas: To My Mom, Spoon Day Blanket, Heart Keychain.
 - Política de envio sem "made in the USA": "made to order and shipped to US addresses" / "made to order by our production partners".
 - Meta descrições: página inicial, Our Story, FAQ, Contact.
@@ -98,8 +99,6 @@ Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recom
 
 **Pendente (painel):**
 - Excluir o blog vazio "Notícias"; trocar "Monaliza" por "Monalisa" na meta descrição do Behind the Strength (manual: Posts do blog → Gerenciar blogs).
-- Conteúdo da página **Our Story**: "Every piece here comes with a message card" → "Every necklace comes with a message card…".
-- Conteúdo da página **FAQ**: resposta do cartão (só colares têm) e produção "2–3" → "3–5 business days".
 - Data-limite do Natal (confirmar com a ShineOn) na barra e nos produtos.
 - Coleção "Página inicial" (frontpage): conferir uso e despublicar.
 
