@@ -16,7 +16,8 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Gift_box_on_knit_blanket.jpg",
-            "image_position": "30%",
+            "text_backdrop": "85",
+            "image_position": "60%",
             "mobile_focus_x": 75,
             "eyebrow": "🎄 Christmas gifts",
             "title": "The gift that says\nI believe you.",
