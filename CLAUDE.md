@@ -32,6 +32,12 @@ A dona da loja envia o relato do dia **em português** (do jeito que sair, com o
 4. Lembra de conferir na barra lateral: Blog = Behind the Strength, Modelo = diary, Visível.
 5. **E-mail para quem segue o diário:** entrega também um texto pronto para o **Shopify Email** (assunto, prévia, título, 2–3 frases do relato e botão "Read the entry" com o link do post), para enviar ao segmento de clientes com a tag `diary` (quem se inscreveu em "Follow the diary").
    - O e-mail é feito no app **Messaging** (antigo Shopify Email), a partir do modelo salvo **"Diary entry"** (Messaging → Criar mensagem → Seus modelos). O Sidekick **não consegue criar** uma mensagem nova, só editar a que estiver aberta, e trava com pedidos grandes. Por isso, entregue: (a) os campos que a dona da loja preenche à mão (Para = Diary followers, Assunto, Texto de prévia); (b) um único prompt curto para o Sidekick (texto, imagem e link do botão "Read the entry"); só dividir se ele travar; (c) lembrete de clicar em "Enviar teste" antes de "Enviar".
+6. **Legenda para o Instagram** (@invisiblestrong, perfil "Invisible Strong | Fibromyalgia Gifts" — combinado em 30/11/2026): entrega também uma legenda pronta, em inglês, para divulgar o relato:
+   - a **primeira frase** já traz "fibromyalgia" por extenso (é o que a busca do Instagram mais lê), ex.: "Fibromyalgia fatigue doesn't care about your plans…";
+   - 2–4 frases do relato, no tom dele, + chamada "Full entry: link in bio";
+   - 3–5 hashtags específicas no fim, ex.: `#fibromyalgia #fibromyalgiawarriors #chronicillness #spoonie #invisibleillness` (ajustar ao tema do dia, ex.: `#fibrofog`);
+   - sugestão de **texto na tela** (1ª cena do Reel ou capa do carrossel) com "fibromyalgia" e de **texto alternativo** da imagem (Configurações avançadas → Acessibilidade);
+   - a mesma regra vale para qualquer outro post do Instagram que o Claude preparar (produtos, datas comemorativas).
 
 **Fotos da dona da loja:** não usar a foto dela (nem de rosto, nem da selfie com o cordão de girassol) em anúncios, posts de redes sociais ou criativos, a não ser que ela peça (combinado em 29/11/2026).
 
