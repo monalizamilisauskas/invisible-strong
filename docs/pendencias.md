@@ -89,7 +89,7 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 ## Blog no Google (combinado em 30/11/2026)
 
 - **Títulos SEO** com palavras de busca em todos os relatos (prompt entregue em 30/11 para os relatos 1–4; os próximos já vêm assim).
-- **Guias** (textos que respondem perguntas; tag `Guide` = etiqueta "Guide" no card, fora da numeração dos relatos). 1º: "Gifts for Someone With Fibromyalgia: What Actually Helps" (handle `gifts-for-someone-with-fibromyalgia`), entregue em 30/11. Próximos: "What is a spoon day?", "What to say (and not say) to someone with fibromyalgia", "Fibro fog". Ritmo: ~1 por mês, a partir das experiências da Monalisa.
+- **Guias** (textos que respondem perguntas; tag `Guide` = etiqueta "Guide" no card, fora da numeração dos relatos). 1º: "Gifts for Someone With Fibromyalgia: What Actually Helps" (handle `gifts-for-someone-with-fibromyalgia`), no ar em 30/11/2026 com capa, P.S., pergunta e 3 produtos; títulos SEO dos relatos 1–4 salvos e conferidos no site. Próximos: "What is a spoon day?", "What to say (and not say) to someone with fibromyalgia", "Fibro fog". Ritmo: ~1 por mês, a partir das experiências da Monalisa.
 - Ligar relatos ↔ guias ↔ produtos; Pinterest; The Mighty; comunidades (sem propaganda).
 - Search Console: olhar "Desempenho" por volta de 15/12/2026.
 
