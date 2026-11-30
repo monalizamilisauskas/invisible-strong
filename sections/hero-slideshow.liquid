@@ -7,11 +7,18 @@
   - Phones never download the videos: they get a light image instead
     (the video only starts on screens 750px and wider).
   - Optional second button (e.g. "Read Monalisa's story") next to the first.
+  - Optional "Show until" date (YYYY-MM-DD): the slide disappears on its own
+    after that day (used for seasonal slides such as Christmas).
 {%- endcomment -%}
 
 {%- liquid
+  assign today_num = 'now' | date: '%Y%m%d' | plus: 0
   assign slide_count = 0
   for b in section.blocks
+    assign until_num = b.settings.show_until | remove: '-' | strip | plus: 0
+    if until_num > 0 and today_num > until_num
+      continue
+    endif
     if b.settings.image != blank or b.settings.video != blank
       assign slide_count = slide_count | plus: 1
     endif
@@ -33,6 +40,8 @@
     {%- assign slide_i = 0 -%}
     {%- for block in section.blocks -%}
       {%- if block.settings.image == blank and block.settings.video == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign until_num = block.settings.show_until | remove: '-' | strip | plus: 0 -%}
+      {%- if until_num > 0 and today_num > until_num -%}{%- continue -%}{%- endif -%}
       {%- assign slide_i = slide_i | plus: 1 -%}
       {%- liquid
         assign is_first = false
@@ -127,6 +136,9 @@
 
         <div class="is-hs__content">
           <div class="is-hs__content-inner">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="is-hs__eyebrow">{{ block.settings.eyebrow }}</p>
+            {%- endif -%}
             {%- if block.settings.title != blank -%}
               {%- if is_first -%}
                 <h1 class="is-hs__title">{{ block.settings.title | newline_to_br }}</h1>
@@ -344,6 +356,14 @@
     color: #5b3f8c;
     margin: 0 0 18px;
     text-wrap: balance;
+  }
+  .is-hs__eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a6a2e;
+    margin: 0 0 12px;
+    font-weight: 600;
   }
   .is-hs__text {
     font-size: 16px;
@@ -603,6 +623,11 @@
           "default": 70
         },
         {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Small label above the title (optional)"
+        },
+        {
           "type": "textarea",
           "id": "title",
           "label": "Title",
@@ -633,6 +658,12 @@
           "type": "url",
           "id": "button2_link",
           "label": "Second button link"
+        },
+        {
+          "type": "text",
+          "id": "show_until",
+          "label": "Show until (optional)",
+          "info": "Date as YYYY-MM-DD, e.g. 2026-12-15. The slide hides itself after this day."
         }
       ]
     }

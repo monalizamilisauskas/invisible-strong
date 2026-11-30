@@ -115,4 +115,6 @@ Relatório completo: https://claude.ai/artifact/QdiNNKjwnnGGnWH37o11mD (34 recom
 
 **Feito no tema (30/11/2026):** autoria no topo do relato ("By Monalisa Ferreira", foto pequena, link para Our Story; editável no modelo de post diary); "Add to cart" em roxo escuro (#5b3f8c, `assets/is-custom.css`); home no celular sem vídeo (só imagem leve), botões "Find Your Piece" + "Read Monalisa's story" lado a lado, vitrine "Most loved pieces" em 2 colunas com 4 peças e botão "Shop all pieces".
 
+**Banner de Natal (30/11/2026):** 1º slide da capa ("🎄 Christmas gifts · The gift that says I believe you.", botões para os colares e o guia), some sozinho depois de 15/12 (campo "Show until" do slide). Foto provisória: Capa_2 (repete o slide 2) — trocar por imagem de Natal no editor (Personalizar › Hero slideshow › slide de Natal › Image).
+
 **Pendente (tema, próximos PRs):** vitrine por relato com frase da Monalisa, "Best sellers" → "Where to begin", frete grátis (decidir US$ 75 ou colares).
