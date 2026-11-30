@@ -1,0 +1,15 @@
+/* Invisible Strong: small site-wide overrides on top of Horizon. */
+
+/* "Add to cart" is the main action on product pages: deep plum with high
+   contrast, so it stands out next to the Shop Pay button. */
+.add-to-cart-button.button:not(.button-secondary) {
+  --button-color: #ffffff;
+  --button-background-color: #5b3f8c;
+  --button-border-color: #5b3f8c;
+  font-weight: 600;
+}
+.add-to-cart-button.button:not(.button-secondary):hover {
+  --button-color: #ffffff;
+  --button-background-color: #47306f;
+  --button-border-color: #47306f;
+}
