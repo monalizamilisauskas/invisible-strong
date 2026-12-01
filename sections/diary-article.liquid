@@ -84,7 +84,16 @@
       </figure>
     {%- endif -%}
 
-    <div class="is-diary-article__body{% if section.settings.drop_cap %} is-diary-article__body--dropcap{% endif %}">
+    {%- liquid
+      # No decorative first letter when the entry starts with a time or number
+      # (e.g. "3:00 PM."): ::first-letter would grab "3:" and split the time.
+      assign use_dropcap = section.settings.drop_cap
+      assign first_char = article.content | strip_html | strip | slice: 0
+      if '0123456789' contains first_char
+        assign use_dropcap = false
+      endif
+    -%}
+    <div class="is-diary-article__body{% if use_dropcap %} is-diary-article__body--dropcap{% endif %}">
       {{ article.content }}
     </div>
 

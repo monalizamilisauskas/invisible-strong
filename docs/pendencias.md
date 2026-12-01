@@ -92,6 +92,8 @@ Objetivo: transformar o blog Behind the Strength numa comunidade de apoio.
 - **Desconto STRENGTH10** (10%, 1 uso por cliente, sem combinação, sem data de término): criado em 29/11/2026 e mostrado depois da inscrição no "Follow the diary" e no "The Spoon Diary". E-mail de boas-vindas (automação "Welcome new subscribers with a discount email", Messaging) com STRENGTH10 **ativado em 29/11/2026**. Ele dispara para toda nova assinatura de e-mail marketing (blog e rodapé). Não criar outra automação de boas-vindas.
 - Produtos por relato (`custom.diary_products`): **funcionando** desde o relato 4 (preenchido à mão no post; conferido no site em 30/11/2026). A definição repetida "Diary product" (singular) foi excluída em 30/11/2026.
 - **Relato 4** ("Sunday, 1:53 AM…", 30/11/2026): no ar com P.S., pergunta, 3 produtos e autor Monalisa Ferreira. Post nas redes feito. **Pendente:** e-mail para os seguidores do diário (Messaging, modelo "Diary entry") e trocar a capa (repetia a cena de cama do relato 2) se ainda não trocou.
+- **Relato 5** ("3:00 PM: When the Day Starts Light and I Have to Protect My Peace", `protecting-my-peace`, 01/12/2026): no ar com capa, P.S., pergunta, 3 produtos (Resting mug, Ribbon Necklace, Invisible Strong Crewneck) e SEO. Pendente: e-mail aos seguidores (segmento ainda vazio) e pedir indexação no Search Console.
+- Tema: sem letra decorada (drop cap) quando o relato começa com número/horário ("3:00 PM") — corrigido em 01/12/2026.
 - **Regra:** autor dos relatos sempre "Monalisa Ferreira"; um único prompt para o Sidekick.
 
 ## Blog no Google (combinado em 30/11/2026)
