@@ -25,6 +25,7 @@ Todos ≥ US$ 75 (frete grátis): **Quiet Strength Set** (To My Mom + caneca Res
 ## Joias sem cartão — Everyday Jewelry (02/12/2026)
 
 - Coleção **Everyday Jewelry** (`everyday-jewelry`) criada: automática, tag `everyday`, ordem manual, nos 4 canais. Botão na página Shop (Shop by type, depois de Jewelry) — aparece sozinho quando a coleção tiver produtos.
+- **Nomes (02/12/2026):** joias com cartão = **Meaningful Jewelry** (coleção `gifts-that-say-i-believe-you`, título renomeado, handle mantido; a frase "Gifts that say I believe you" ficou na descrição e no card da home); sem cartão = **Everyday Jewelry**. Página Shop: Shop by type = Meaningful Jewelry, Everyday Jewelry, Apparel, Home & Cozy; Shop by moment = For spoon days, Little reminders, Gift sets.
 - Produto novo dessa linha: tags `everyday` + `no-message-card`, tipo Jewelry, preço-alvo US$ 39.95–49.95 (custo da peça até ~US$ 15), sem a palavra "premium"/"fine jewelry".
 - **Pendente:** a dona da loja escolhe 5–8 opções na ShineOn (print, nome, base cost, se sai sem cartão); o Claude calcula margem e indica 3–5. Ideias: borboleta, coração, fita pequena, lua/estrela, nó, **girassol** (símbolo de deficiências invisíveis — sem usar o nome/logo "Hidden Disabilities Sunflower").
 - **No dia do lançamento:** trocar "Message card with every necklace" (barra), slide 5 da capa, Our Story e FAQ para a frase nova ("Jewelry with meaning. Beauty for every day.").
