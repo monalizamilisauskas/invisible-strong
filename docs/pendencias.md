@@ -22,6 +22,13 @@ Ideias combinadas para retomar depois. Atualize esta lista conforme for fazendo.
 
 Todos ≥ US$ 75 (frete grátis): **Quiet Strength Set** (To My Mom + caneca Resting, US$ 75.95, lucro ~36); **Little Reminders Set** (Ribbon Necklace + Heart Keychain prata, US$ 75.95, ~35); **Spoon Day Comfort Set** (manta 30×40 + caneca Saved You a Spoon + chaveiro, US$ 84.95, ~28); **Not Fine, But Still Here Set** (moletom + caneca Not Fine, US$ 75.95, ~26). Seguir o checklist de kit do CLAUDE.md (Bundles, tag gift-set, Perfil geral, teste do checkout). **No ar (30/11/2026):** Quiet Strength Gift Set (`quiet-strength-gift-set`, caneca fixa 11 oz) e Little Reminders Gift Set (`little-reminders-gift-set`, chaveiro prata/dourado), US$ 75.95+ com preço riscado = soma das peças, foto de estilo (gerada com as fotos reais como referência) + fotos das peças. Checkout testado (frete grátis) em 30/11/2026. Opcional: renomear a opção "Finish" do chaveiro para "Keychain" no Shopify Bundles. Lição: imagem de IA só fica fiel anexando as fotos reais do produto como referência.
 
+## Joias sem cartão — Everyday Jewelry (02/12/2026)
+
+- Coleção **Everyday Jewelry** (`everyday-jewelry`) criada: automática, tag `everyday`, ordem manual, nos 4 canais. Botão na página Shop (Shop by type, depois de Jewelry) — aparece sozinho quando a coleção tiver produtos.
+- Produto novo dessa linha: tags `everyday` + `no-message-card`, tipo Jewelry, preço-alvo US$ 39.95–49.95 (custo da peça até ~US$ 15), sem a palavra "premium"/"fine jewelry".
+- **Pendente:** a dona da loja escolhe 5–8 opções na ShineOn (print, nome, base cost, se sai sem cartão); o Claude calcula margem e indica 3–5. Ideias: borboleta, coração, fita pequena, lua/estrela, nó, **girassol** (símbolo de deficiências invisíveis — sem usar o nome/logo "Hidden Disabilities Sunflower").
+- **No dia do lançamento:** trocar "Message card with every necklace" (barra), slide 5 da capa, Our Story e FAQ para a frase nova ("Jewelry with meaning. Beauty for every day.").
+
 ## Outras pendências
 
 - **Shop / filtros (29/11/2026):** /collections manda para todos os produtos; filtros do Search & Discovery: Type (tipo de produto: Jewelry, Apparel, Home & Cozy), Price, Availability. Produto novo precisa do tipo de produto preenchido com um desses três valores. A Shop (/collections/all) é a coleção "All pieces" (automática, preço > 0, ordem manual): produto novo entra no fim; arrastar para a posição desejada. Package Protection só fica de fora enquanto for rascunho.
