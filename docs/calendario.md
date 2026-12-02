@@ -37,6 +37,10 @@ Datas de conscientização marcadas com **(conferir)** devem ser confirmadas no 
 | **25–29/11/2027** | Thanksgiving (25/11), Black Friday (26/11), Cyber Monday (29/11) | Kits, colares | Oferta honesta (ex.: frete grátis ou STRENGTH10 em destaque); nunca preço riscado falso | 01/10 |
 | **25/12/2027** | Christmas | Colares, kits, manta | Atualizar datas em `snippets/holiday-cutoff.liquid` e o slide de Natal | **01/10** (perguntar prazos à ShineOn em outubro) |
 
+## Expansão (estratégia de marca)
+
+A partir de jan/2027, incluir datas de conscientização de outras condições invisíveis (lúpus, esclerose múltipla, artrite reumatoide, Crohn, ME/CFS, enxaqueca crônica, POTS) — conferir datas antes. Ver `docs/estrategia-marca.md`.
+
 ## Cuidados
 
 - Nada de foto da Monalisa em banners/anúncios sem ela pedir.

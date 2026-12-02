@@ -59,6 +59,10 @@ Sempre que a dona da loja criar ou importar um produto (ex.: da ShineOn), o Clau
 
 Depois que o Sidekick salvar, o Claude confere a página no site.
 
+## Estratégia de marca (02/12/2026)
+
+**Invisible Strong é marca guarda-chuva** para toda a comunidade de doenças invisíveis; a **fibromialgia é o primeiro nicho** (onde construir autoridade) e doenças crônicas/deficiências invisíveis são a expansão. Posicionamento emocional, não médico; produto nunca promete benefício de saúde; anúncios na Meta sem presumir a condição de saúde de quem vê. Detalhes (pilares, coleções, distribuição de conteúdo, plano de 90 dias) em `docs/estrategia-marca.md` — seguir esse documento em conteúdos, produtos, kits e anúncios.
+
 ## Calendário de datas comemorativas
 
 As datas do ano (EUA), os prazos e as ideias de produto e banner ficam em `docs/calendario.md`. **Cerca de 8 semanas antes de cada data**, o Claude lembra a dona da loja e propõe produto, banner (slide da capa com "Show until") e posts. Atualizar o arquivo a cada ano.
