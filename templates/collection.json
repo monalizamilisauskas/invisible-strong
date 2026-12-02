@@ -163,6 +163,8 @@
           "home-cozy"
         ],
         "types_label": "Shop by type",
+        "coming_soon_label": "Coming soon",
+        "coming_soon_note": "new pieces are on their way. Meanwhile, browse everything we have.",
         "moments_intro": "Or shop by moment:"
       }
     }

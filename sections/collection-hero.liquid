@@ -39,6 +39,10 @@
       {%- endunless -%}
     {%- endif -%}
 
+    {%- if c.products_count == 0 and is_all == false and section.settings.coming_soon_label != blank -%}
+      <p class="is-shop-hero__soon">{{ section.settings.coming_soon_label }}: {{ section.settings.coming_soon_note }}</p>
+    {%- endif -%}
+
     {%- liquid
       assign has_types = false
       for t in section.settings.type_collections
@@ -70,6 +74,12 @@
             >
               {{- pill.title -}}
             </a>
+          {%- elsif section.settings.coming_soon_label != blank -%}
+            {%- comment -%} Empty type collection: shown as a "coming soon" pill, not a link. It becomes a normal tab as soon as it has products. {%- endcomment -%}
+            <span class="is-shop-pill is-shop-pill--soon">
+              {{- pill.title }}
+              <span class="is-shop-pill__soon">{{ section.settings.coming_soon_label }}</span>
+            </span>
           {%- endif -%}
         {%- endfor -%}
       </nav>
@@ -202,6 +212,32 @@
   }
   .is-shop-pill--active:hover {
     background: #5b3f8c;
+  }
+  .is-shop-pill--soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-style: dashed;
+    background: transparent;
+    color: #6f6670;
+    cursor: default;
+  }
+  .is-shop-pill--soon:hover {
+    border-color: #c9b6e0;
+    background: transparent;
+  }
+  .is-shop-pill__soon {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a8823f;
+  }
+  .is-shop-hero__soon {
+    margin: 14px auto 0;
+    font-size: 15px;
+    font-style: italic;
+    color: #6f6670;
   }
   .is-shop-hero__moments {
     display: flex;
@@ -337,6 +373,19 @@
       "id": "types_label",
       "label": "Type tabs accessibility label",
       "default": "Shop by type"
+    },
+    {
+      "type": "text",
+      "id": "coming_soon_label",
+      "label": "Label for empty type tabs",
+      "info": "Empty collections in \"Tabs by product type\" are shown with this label (not clickable). Leave blank to hide them until they have products.",
+      "default": "Coming soon"
+    },
+    {
+      "type": "text",
+      "id": "coming_soon_note",
+      "label": "Message on an empty collection page",
+      "default": "new pieces are on their way. Meanwhile, browse everything we have."
     },
     {
       "type": "text",
