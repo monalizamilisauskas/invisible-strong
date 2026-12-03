@@ -334,6 +334,10 @@
         "heading": "What's inside the gift",
         "piece_title": "Your piece",
         "piece_text": "Chosen for someone fighting a battle no one can see.",
+        "set_title": "Your gift set",
+        "set_text": "Two pieces that tell the same story, chosen to be given together.",
+        "set_box_title": "Ships in two packages",
+        "set_box_text": "The necklace arrives in its gift box with the message card. The keychain ships separately in its own package.",
         "card_title": "A heartfelt message card",
         "card_text": "Words that say what's hard to say out loud — so your gift speaks for you.",
         "box_title": "Gift-ready packaging",
@@ -345,6 +349,61 @@
         "founder_button": "Read my story",
         "founder_link": "shopify://pages/our-story",
         "background_color": "#f5f0f7"
+      }
+    },
+    "1795778453c6a320f4": {
+      "type": "_blocks",
+      "blocks": {
+        "reviews_heading": {
+          "type": "soft-heading",
+          "settings": {
+            "eyebrow": "From our community",
+            "heading": "Real words, real strength",
+            "show_flourish": true
+          },
+          "blocks": {}
+        },
+        "judge_me_reviews_review_widget_r4Ewfy": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "reviews_heading",
+        "judge_me_reviews_review_widget_r4Ewfy"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 8,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#f7f2ec",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
       }
     },
     "product_recommendations_qggXJq": {
@@ -478,61 +537,6 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 64,
         "padding-block-end": 72
-      }
-    },
-    "1795778453c6a320f4": {
-      "type": "_blocks",
-      "blocks": {
-        "judge_me_reviews_review_widget_r4Ewfy": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          }
-        },
-        "reviews_heading": {
-          "type": "soft-heading",
-          "settings": {
-            "eyebrow": "From our community",
-            "heading": "Real words, real strength",
-            "show_flourish": true
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "reviews_heading",
-        "judge_me_reviews_review_widget_r4Ewfy"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 8,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "#f7f2ec",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 80,
-        "padding-block-end": 80
       }
     }
   },
