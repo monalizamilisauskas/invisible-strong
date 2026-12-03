@@ -38,6 +38,7 @@ A dona da loja envia o relato do dia **em português** (do jeito que sair, com o
    - 3–5 hashtags específicas no fim, ex.: `#fibromyalgia #fibromyalgiawarriors #chronicillness #spoonie #invisibleillness` (ajustar ao tema do dia, ex.: `#fibrofog`);
    - sugestão de **texto na tela** (1ª cena do Reel ou capa do carrossel) com "fibromyalgia" e de **texto alternativo** da imagem (Configurações avançadas → Acessibilidade);
    - a mesma regra vale para qualquer outro post do Instagram que o Claude preparar (produtos, datas comemorativas).
+7. **"1 relato = 3 posts", sempre com imagem** (combinado em 03/12/2026): cada relato ou guia vira (a) post de lançamento no dia, (b) carrossel "trecho do diário" 2 dias depois, cortado no pico da tensão, e (c) post da pergunta 4 dias depois, mais Stories com figurinha de link. Nunca só texto em fundo liso: cada tela leva uma cena. Entregar textos de tela, cena sugerida por tela, legendas (Instagram e Facebook com link) e texto alternativo. Regras e direção de arte em `docs/redes-diario.md` (briefing para a aba de criativos).
 
 **Fotos da dona da loja:** não usar a foto dela (nem de rosto, nem da selfie com o cordão de girassol) em anúncios, posts de redes sociais ou criativos, a não ser que ela peça (combinado em 29/11/2026).
 
