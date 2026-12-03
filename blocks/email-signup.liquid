@@ -56,6 +56,8 @@
       >
         {{ 'blocks.email_signup.label' | t }}
       </label>
+      {%- comment -%} Tags site sign-ups so the "Welcome – Meta subscribers" automation can skip them (no double welcome). {%- endcomment -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
       <input
         id="EmailInput-{{ block.id }}"
         class="email-signup__input email-signup__input--{{ block_settings.border_style }} {% if is_custom_input %}{{ block_settings.input_type_preset }}{% else %}{{ settings.type_preset }}{% endif %} {{ block_settings.border_variation }}"
