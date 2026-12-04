@@ -20,11 +20,11 @@
             "text": "Free US shipping on orders $50+ · Message card with every necklace",
             "link": "",
             "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
-            "weight": "",
+            "font_size": "0.875rem",
+            "weight": "500",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#3a3a3a"
+            "text_color": "#47306f"
           },
           "blocks": {}
         }
@@ -36,7 +36,7 @@
       "settings": {
         "speed": 5,
         "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#ece3f6",
         "divider_width": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 15,
