@@ -19,6 +19,8 @@
 /* Announcement bar: highlighted Christmas cut-off slide (blocks/_announcement.liquid) */
 .announcement-bar__holiday {
   margin: 0;
+  width: 100%;
+  text-align: center;
   line-height: 1.35;
 }
 
