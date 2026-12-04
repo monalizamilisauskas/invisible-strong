@@ -1,6 +1,6 @@
 {%- comment -%}
   Extras for the cart drawer (Invisible Strong):
-  - position 'top': free US shipping progress bar ($75)
+  - position 'top': free US shipping progress bar ($50)
   - position 'bottom': gift note (when the cart has jewelry with a message card)
     and a small trust row
   Re-rendered with the cart, so the bar updates when items change.
@@ -9,7 +9,7 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign free_threshold = 7500
+  assign free_threshold = 5000
   assign remaining = free_threshold | minus: cart.total_price
   assign progress = cart.total_price | times: 100 | divided_by: free_threshold
   if progress > 100
