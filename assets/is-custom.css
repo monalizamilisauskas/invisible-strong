@@ -30,3 +30,11 @@
   font-size: 0.875rem;
   font-weight: 700;
 }
+
+.announcement-bar__slide--holiday {
+  --text-align: center;
+}
+
+.announcement-bar .announcement-bar__slide--holiday .announcement-bar__holiday {
+  text-align: center;
+}
