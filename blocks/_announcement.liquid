@@ -6,19 +6,34 @@
 {%- assign block_index = section.blocks | find_index: 'id', block.id -%}
 {%- liquid
   # Invisible Strong: during the Christmas season the first announcement
-  # shows the order cut-off message (see snippets/holiday-cutoff.liquid).
+  # gets an extra, highlighted slide before it with the order cut-off
+  # message (see snippets/holiday-cutoff.liquid). The bar then rotates
+  # between the Christmas message and the regular announcements.
   assign announcement_text = block.settings.text
+  assign holiday_text = ''
   if block_index == 0
     capture holiday_text
       render 'holiday-cutoff', context: 'bar'
     endcapture
     assign holiday_text = holiday_text | strip
-    if holiday_text != blank
-      assign announcement_text = holiday_text
-    endif
   endif
   assign plain_text = announcement_text | strip_newlines | strip_html | strip
 -%}
+
+{%- if holiday_text != blank -%}
+  <slideshow-slide
+    ref="slides[]"
+    class="announcement-bar__slide announcement-bar__slide--holiday text-block text-block--align-center text-block--full-width"
+    aria-hidden="false"
+  >
+    <p class="announcement-bar__text announcement-bar__holiday">
+      <span>{{ holiday_text }}</span>
+    </p>
+    <a class="announcement-bar__link" href="{{ routes.all_products_collection_url }}">
+      <span class="visually-hidden">{{ holiday_text | strip_html }}. Shop gifts</span>
+    </a>
+  </slideshow-slide>
+{%- endif -%}
 
 {%- unless plain_text == '' -%}
   <slideshow-slide
@@ -41,7 +56,7 @@
       --line-height: 1;
     "
     {{ block.shopify_attributes }}
-    aria-hidden="{% if block_index == 0 %}false{% else %}true{% endif %}"
+    aria-hidden="{% if block_index == 0 and holiday_text == blank %}false{% else %}true{% endif %}"
   >
     <p class="announcement-bar__text">
       {{ announcement_text }}
